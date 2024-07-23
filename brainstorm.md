@@ -1,0 +1,30 @@
+BRAINSTORM
+
+C++ with boost.asio
+
+Server: Manages tasks, distributes work units, collects results, and handles user accounts.
+Client: Runs on volunteer computers, processes work units, and returns results to the server.
+Communication Protocol: Ensures secure and efficient communication between the server and clients.
+
+User Management: Registration, authentication, profile management.
+Task Management: Create, store, and manage computational tasks.
+Work Unit Distribution: Mechanism to split tasks into smaller work units and distribute them to clients.
+Result Collection: Receive and validate results from clients.
+Data Storage: Use a database to store user data, tasks, work units, and results.
+Monitoring and Logging: Keep track of server performance and logs for debugging
+
+CLIENT:
+User Interface: Simple UI for user interaction (start/stop computations, view progress).
+Task Handling: Mechanism to fetch work units from the server.
+Computation Engine: Actual code to perform the computational tasks.
+Result Submission: Send computed results back to the server.
+Error Handling: Manage errors and retries in case of failed computations or communication issues.
+Multithreading/Concurrency: Utilize multi-core processors effectively.
+
+SERVER:
+Task Scheduling: Implement a scheduler to manage task distribution efficiently.
+
+Communication Protocol
+REST API: Design endpoints for client-server communication (e.g., /get_task, /submit_result).
+Security: Implement HTTPS for secure data transmission. Use authentication tokens or API keys to ensure secure access.
+Data Serialization: Use JSON or XML for data interchange between client and server.
