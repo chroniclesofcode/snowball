@@ -28,3 +28,7 @@ Communication Protocol
 REST API: Design endpoints for client-server communication (e.g., /get_task, /submit_result).
 Security: Implement HTTPS for secure data transmission. Use authentication tokens or API keys to ensure secure access.
 Data Serialization: Use JSON or XML for data interchange between client and server.
+
+Need to somehow create functionality for people to submit their own problems to be solve - will also need a UI
+for a selection screen. Not sure how it's going to be achieved - probably some sort of C++ visual
+framework
