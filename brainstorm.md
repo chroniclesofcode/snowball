@@ -1,5 +1,16 @@
 BRAINSTORM
 
+Plan:
+- create a C++ client server which can send messages
+- divise a way to split a really easy task for double compute
+- (should the server also do computation as well? probably not)
+- we want to get the clients to process this in a multithreaded way
+- make sure the server can also reconstruct these elements
+- test with multiple machines and benchmark
+- make some sort of API template that people can use
+- make a GUI
+- add in authentication,etc
+
 C++ with boost.asio
 
 Server: Manages tasks, distributes work units, collects results, and handles user accounts.
