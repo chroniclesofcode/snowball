@@ -2,9 +2,10 @@ BRAINSTORM
 
 Plan:
 - create a C++ client server which can send messages
-- divise a way to split a really easy task for double compute
+- these messages also need a protocol to determine whether it is computed data or not, and in what format we receive it
+- divise a way to split a really easy task for double compute e.g. matrix mult? pi computation?
 - (should the server also do computation as well? probably not)
-- we want to get the clients to process this in a multithreaded way
+- we want to get the clients to process this in a multithreaded way (perhaps somehow detect how many threads in use)
 - make sure the server can also reconstruct these elements
 - test with multiple machines and benchmark
 - make some sort of API template that people can use
