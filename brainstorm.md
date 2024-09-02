@@ -44,3 +44,15 @@ Data Serialization: Use JSON or XML for data interchange between client and serv
 Need to somehow create functionality for people to submit their own problems to be solve - will also need a UI
 for a selection screen. Not sure how it's going to be achieved - probably some sort of C++ visual
 framework
+
+USAGE:
+For someone to submit their own problems to solve, they would need to set up their own project.
+A project is essentially a set of programs which the user needs to code.
+A project would typically contain at minimum two programs, one for the project manager to run, and one for the
+volunteers to run.
+The idea is for the manager to run the main program which delegates the parts of the program and puts the results 
+together and the volunteers to run a seperate program which will return the results of their part of the project.
+
+THINGS TO CONSIDER:
+Compatability - certain programs may not run as well on other operating systems.
+Running other programs - for it to work, other computers need to execute other peoples code.
