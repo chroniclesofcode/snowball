@@ -56,3 +56,12 @@ together and the volunteers to run a seperate program which will return the resu
 THINGS TO CONSIDER:
 Compatability - certain programs may not run as well on other operating systems.
 Running other programs - for it to work, other computers need to execute other peoples code.
+Safety - the code needs to be run in a virtual environment on other peoples computer to ensure the code does not
+do anything malicious and clients do not interfere with the program/calculations.
+
+
+FUNCTION:
+Main project - a program which compiles all the data it gets from the volunteer computations
+Client program - a program which the volunteers run with given arguemnts and returns it to the main project to compute
+Distribute Function - a function which the main project can run, and using it sends a request for a client to run the
+client program with particular arguments.
