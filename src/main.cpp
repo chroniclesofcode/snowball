@@ -1,9 +1,15 @@
-#include <iostream>
-#include <boost/asio.hpp>
+#include "snowball/Shared.hpp"
 namespace asio = boost::asio;
 
 int main(int argc, char **argv) {
-    std::cout << "Welcome to snowball!" << std::endl;
-
+    std::cout << "\n======= Welcome to Snowball =======\n\n";
+    std::cout << "Type 1 to create a project, 2 to volunteer compute to a project.\n\n";
+    uint32_t opscode;
+    std::cin >> opscode;
+    if (opscode == 1) {
+        InitServer();
+    } else if (opscode == 2) {
+        InitClient();
+    } 
     return 0;
 }
