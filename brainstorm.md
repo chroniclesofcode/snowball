@@ -80,8 +80,43 @@ implement such that
 - client have to download the program (e.g. github)
 - client will get sent a compiled executable
 - client will get sent exec within a virtual environment
+- project manager will need to write their program, using the functions provided
+- functions provided will already be implemented and includes functions that are similar to multithreading
 
 from insider:
 - game -> project
 - market is actually the implemented main compute (where everything is combined)
 - client is actually the volunteer, when it receives a message, it will do a certain computation and send it back
+
+WHAT SHOULD HAPPEN:
+- project manager will import the snowball library into their project
+- project manager will create class called DistributeProject 
+- project manager will implement a volunteer compute project such as a prime number search
+- project manager will implement this using the virtual main and (1 or more) distribute function
+- project manager will implement this such that it uses the benefits of volunteer computing (like multithreading)
+    - there will be helper functions similar to multithreading functions available to the project manager
+    - the main function will use the distribute functions and wait for a response similar to multithreading
+- project manager will publish this project onto github such that others can pull and volunteer
+    - the main function will not be available to the volunteers
+
+- volunteers will pull this project and run it
+    - this will start up a loop on their own computer where they wait for a message
+    - a message will contain the following:
+        - what function they are using
+        - function arguments
+    - because the volunteers already have the function, they will simply run the function with the provided arguments
+    - after processing the message and running the function, the volunteer client will send back the results and wait
+
+- project manager will run their program, with DistributeProject fully built
+    - this will start up a server, and the server will run the main function that the project manager built
+    - in running this main function, it will also utilise the distribute/process functions
+    - all the distribute functions are wrapped and work as follows:
+        - it will receive arguments and which function to use
+        - the arguments will match the function they are trying to use (use template programming)
+        - the server will get this message and package it up to send
+        - the server will find someone to send this message to
+        - if the server finds a volunteer, it will send it to the volunteer for them to process and listen for a message back
+        - if the server gets a message back, it will unpack the message back (the messsage should include results for the computation)
+        - the distribute function will get this unpacked message and return it to the waiting main function (return types should match)
+    - the server will continue to run this main function until it reaches its end, in which case it will terminate
+    - the server will return the results of the main function to the project manager
