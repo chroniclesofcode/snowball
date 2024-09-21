@@ -1,5 +1,12 @@
 BRAINSTORM
 
+To change so far:
+- change the messages in server, change up the protocols
+- currently, only need protocols: send task (and specify which task as well), receive task, send result, receive result
+- remove 'market', and make that the bulk of the project, where the combining happens.
+- remove uneeded files stemming from this.
+- write down, perhaps on paper, how everything interconnects in a mind map, and remove things slowly accordingly
+
 Plan:
 - create a C++ client server which can send messages
 - these messages also need a protocol to determine whether it is computed data or not, and in what format we receive it
@@ -72,7 +79,7 @@ different steps we actually want the people to do -> you may even want volunteer
 so what happens: you have opcodes (we'll make a class), we'll support up to 20 opcodes you can implement
 as you see fit
 you will send msg over network -> opcode -> receive opcode -> send message back to the user
-- we need a protocol to send arguments as well, INCLUDING VECTORS
+- we need a protocol to send arguments as well, INCLUDING VECTORS (may need to be custom)
 - be careful about templates, we want to make it as free as possible for the user
 
 roadmap ->
@@ -82,6 +89,7 @@ implement such that
 - client will get sent exec within a virtual environment
 - project manager will need to write their program, using the functions provided
 - functions provided will already be implemented and includes functions that are similar to multithreading
+- is it possible to implement automatic multithreading i.e the PM only needs to implement a singlethread process?
 
 from insider:
 - game -> project
