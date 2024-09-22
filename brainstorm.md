@@ -18,6 +18,7 @@ Plan:
 - make some sort of API template that people can use
 - make a GUI
 - add in authentication,etc
+- create utility for user to OUTPUT their results -> this should be collated in a file, perhaps.
 
 C++ with boost.asio
 
