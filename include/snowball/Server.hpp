@@ -108,7 +108,7 @@ public:
         nwk::msg<CommandType> data;
         data.header.id = CommandType::ServerMessage;
         data << "Project has started.\n"; // this will get memcpy-ed
-        msgBroadcast(data, is_view);
+        msgBroadcast(data, nullptr);
     }
 
     // This function should ONLY be called by the thread that has the timer.

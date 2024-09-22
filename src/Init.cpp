@@ -14,9 +14,9 @@ void InitClient() {
     std::cout << "Please enter a username: " << std::endl;
     std::string username;
     std::cin >> username;
-    std::string SERVER;
+    std::string SERVER = "127.0.0.1";
     std::cout << "Please enter a server IP: " << std::endl;
-    std::cin >> SERVER;
+    //std::cin >> SERVER;
     Client c;
     bool is_connected = c.connect(SERVER, PORTNUM);
     if (!is_connected) {

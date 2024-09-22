@@ -24,52 +24,6 @@ public:
         }
     }
 private:
-    void sendBuyOrder(const std::string stock, const int32_t quantity) {
-        nwk::msg<CommandType> data;
-        data.header.id = CommandType::BuyOrder;
-        data << stock << quantity;
-        send(data);
-    }
-
-    void sendSellOrder(const std::string stock, const int32_t quantity) {
-        nwk::msg<CommandType> data;
-        data.header.id = CommandType::SellOrder;
-        data << stock << quantity;
-        send(data);
-    }
-
-    void reportStock(const std::string stock) {
-        nwk::msg<CommandType> data;
-        data.header.id = CommandType::ReportStock;
-        data << stock;
-        send(data);
-    }
-
-    void influenceStock(const std::string stock, const int32_t magnitude) {
-        nwk::msg<CommandType> data;
-        data.header.id = CommandType::Influence;
-        data << stock << magnitude;
-        send(data);
-    }
-
-    void getBalance() {
-        nwk::msg<CommandType> data;
-        data.header.id = CommandType::Balance;
-        send(data);
-    }
-
-    void getStocks() {
-        nwk::msg<CommandType> data;
-        data.header.id = CommandType::GetStocks;
-        send(data);
-    }
-
-    void getOwned() {
-        nwk::msg<CommandType> data;
-        data.header.id = CommandType::GetOwned;
-        send(data);
-    }
-
     void pingServer() {
         nwk::msg<CommandType> data;
         data.header.id = CommandType::ServerPing;
@@ -107,59 +61,12 @@ private:
         }
         if (split.empty()) return;
 
-        if (split[0] == "buy") {
-            if (split.size() != 3) {
-                std::cout << "Command error. Usage: buy [STOCK] [QUANTITY]" << std::endl;
-                return;
-            } else if (!isNumeric(split[2])) {
-                std::cout << "Command error. Last parameter of 'buy' must be numeric." << std::endl;
-                return;
-            }
-
-            sendBuyOrder(std::move(split[1]), std::stoi(split[2]));
-
-        } else if (split[0] == "sell") {
-            if (split.size() != 3) {
-                std::cout << "Command error. Usage: sell [STOCK] [QUANTITY]" << std::endl;
-                return;
-            } else if (!isNumeric(split[2])) {
-                std::cout << "Command error. Last parameter of 'sell' must be numeric." << std::endl;
-                return;
-            }
-
-            sendSellOrder(std::move(split[1]), std::stoi(split[2]));
-
-        } else if (split[0] == "report") {
-            if (split.size() != 2) {
-                std::cout << "Command error. Usage: report [STOCK]" << std::endl;
-                return;
-            } 
-
-            reportStock(std::move(split[1]));
-
-        } else if (split[0] == "influence") {
-            if (split.size() != 3) {
-                std::cout << "Command error. Usage: influence [STOCK] [1,-1]" << std::endl;
-                return;
-            } else if (!isNumeric(split[2])) {
-                std::cout << "Command error. Last parameter of 'influence' must be numeric." << std::endl;
-                return;
-            }
-
-            influenceStock(std::move(split[1]), std::stoi(split[2]));
-
-        } else if (split[0] == "balance") {
-            getBalance();
-        } else if (split[0] == "getstocks") {
-            getStocks();
-        } else if (split[0] == "getowned") {
-            getOwned();
-        } else if (split[0] == "ping") {
+        if (split[0] == "ping") {
             pingServer();
         } else if (split[0] == "hello") {
             broadcastHello();
         } else if (split[0] == "help") {
-            std::cout << "Possible commands: buy, sell, report, balance, getstocks, getowned, ping, hello, help. For more details, please consult README.md" << std::endl;
+            std::cout << "Possible commands: ping, hello, help. For more details, please consult README.md" << std::endl;
         } else {
             std::cout << "Command not found. Please enter a valid command or type 'help' for all possible commands." << std::endl;
         }
@@ -201,7 +108,7 @@ private:
                     break;
                 }
                 case CommandType::EndProject: {
-                    std::cout << "\nGAME ENDING...\n";
+                    std::cout << "\nPROJECT ENDING...\n";
                     exit(0);
                     break;
                 }
