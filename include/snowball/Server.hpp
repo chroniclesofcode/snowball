@@ -13,64 +13,18 @@ protected:
 
     virtual void onMsg(std::shared_ptr<nwk::connection<CommandType>> client, nwk::msg<CommandType>& data) override {
         // Only allow username setting + view to go through before the project starts
-        if (!has_started && data.header.id != CommandType::Username && data.header.id != CommandType::NotifyView) {
+        if (!has_started && data.header.id != CommandType::Username) {
             nwk::msg<CommandType> data;
             data.header.id = CommandType::ServerMessage;
             data << "You cannot issue commands before the project has started. Please wait for the host to start.";
             client->send(data);
             return;
         }
-        int32_t quantity; 
-        std::string stock;
         uint32_t clientid = 0;
         if (client != nullptr) {
             clientid = client->getId();
         }
         switch (data.header.id) {
-            case CommandType::BuyOrder : {
-                data >> quantity >> stock;
-                std::cout << "[" << usertag[clientid] << "]: BUY " << stock << " " << quantity << std::endl;
-                std::transform(stock.begin(), stock.end(), stock.begin(), ::toupper);
-                handleCode(client, _market.buyStock(clientid, std::move(stock), quantity));
-                break;
-            }
-            case CommandType::SellOrder : {
-                data >> quantity >> stock;
-                std::cout << "[" << usertag[clientid] << "]: SELL " << stock << " " << quantity << std::endl;
-                std::transform(stock.begin(), stock.end(), stock.begin(), ::toupper);
-                handleCode(client, _market.sellStock(clientid, std::move(stock), quantity));
-                break;
-            }
-            case CommandType::ReportStock : {
-                data >> stock;
-                std::cout << "[" << usertag[clientid] << "]: REPORT " << stock << std::endl;
-                std::transform(stock.begin(), stock.end(), stock.begin(), ::toupper);
-                handleCode(client, _market.reportPlayer(clientid, std::move(stock)));
-                break;
-            }
-            case CommandType::Influence : {
-                int32_t magnitude;
-                data >> magnitude >> stock;
-                std::cout << "[" << usertag[clientid] << "]: INFLUENCE " << stock << " " << magnitude << std::endl;
-                std::transform(stock.begin(), stock.end(), stock.begin(), ::toupper);
-                handleCode(client, _market.influenceMarket(clientid, std::move(stock), magnitude));
-                break;
-            }
-            case CommandType::Balance : {
-                std::cout << "[" << usertag[clientid] << "]: BALANCE" << std::endl;
-                handleCode(client, _market.getBalance(clientid));
-                break;
-            }
-            case CommandType::GetStocks : {
-                std::cout << "[" << usertag[clientid] << "]: GET STOCKS" << std::endl;
-                handleCode(client, _market.getStocks(clientid));
-                break;
-            }
-            case CommandType::GetOwned : {
-                std::cout << "[" << usertag[clientid] << "]: GET OWNED" << std::endl;
-                handleCode(client, _market.getCompaniesOwned(clientid));
-                break;
-            }
             case CommandType::ServerPing : {
                 std::cout << "[" << usertag[clientid] << "]: SERVER PING" << std::endl;
                 client->send(data);
@@ -84,13 +38,6 @@ protected:
                 msgBroadcast(data, client);
                 break;
             }
-            case CommandType::MarketUpdate : {
-                std::cout << "[SERVER] MARKET UPDATE" << std::endl;
-                _market.updateMarket();
-                std::cout << "[SERVER] DISPLAY VIEW" << std::endl;
-                viewBroadcast(_market.getMarket());
-                break;
-            }
             case CommandType::Username : {
                 std::string username;
                 data >> username;
@@ -100,18 +47,13 @@ protected:
                 handleCode(client, _market.addPlayer(client->getId(), uname));
                 break;
             }
-            case CommandType::NotifyView : {
-                std::cout << "[" << client->getId() << "] VIEW CONNECT" << std::endl;
-                is_view[client->getId()] = 1;
-                break;
-            }
             case CommandType::EndProject : {
-                std::cout << "[SERVER] GAME END" << std::endl;
-                std::string res = "- - - - GAME END - - - -\nCalculating results...\n";
+                std::cout << "[SERVER] PROJECT END" << std::endl;
+                std::string res = "- - - - PROJECT END - - - -\n";
                 nwk::msg<CommandType> data;
                 data.header.id = CommandType::ServerMessage;
                 data << res;
-                msgBroadcast(data, is_view);
+                msgBroadcast(data, nullptr);
                 handleCode(nullptr, _market.endProject());
                 project_end = true;
                 nwk::msg<CommandType> endMsg;
@@ -151,50 +93,6 @@ protected:
         return true;
     }
 
-    void viewBroadcast(std::vector<Stock> stocks) {
-        nwk::msg<CommandType> data;
-        data.header.id = CommandType::DisplayView;
-        std::string res = "\n";
-        int ct = 0;
-        while (ct < stocks.size()) {
-            for (int i = 0; i < 4; i++) {
-                if (ct+i < stocks.size()) {
-                    res += stocks[ct+i].name;
-                    res += std::string(std::max(8 - (int)stocks[ct+i].name.size(), 0), ' ');
-                }
-            }
-            res += "\n";
-            for (int i = 0; i < 4; i++) {
-                if (ct+i < stocks.size()) {
-                    std::string num = std::to_string(stocks[ct+i].price);
-                    res += num;
-                    res += std::string(std::max(8 - (int)num.size(), 0), ' ');
-                }
-            }
-            res += "\n\n";
-            ct += 4;
-        }
-        res += "\n";
-        data << res;
-        bool invalid = false;
-        for (auto &client : m_dqConn) {
-            if (client && client->isConnected()) {
-                if (is_view[client->getId()]) {
-                    client->send(data);
-                }
-            } else {
-                onClientDisconnect(client);
-                client.reset();
-                invalid = true;
-            }
-        }
-        if (invalid) {
-            // Erases all nullptrs since we did client.reset() in main loop for invalids
-            m_dqConn.erase(
-                std::remove(m_dqConn.begin(), m_dqConn.end(), nullptr), m_dqConn.end());
-        }
-    }
-
 public:
 
     virtual void onClientValidated(std::shared_ptr<nwk::connection<CommandType>> client) override {
@@ -209,9 +107,8 @@ public:
         _market.startProject();
         nwk::msg<CommandType> data;
         data.header.id = CommandType::ServerMessage;
-        data << "9AM: The market has opened. You may now begin trading."; // this will get memcpy-ed
+        data << "Project has started.\n"; // this will get memcpy-ed
         msgBroadcast(data, is_view);
-        viewBroadcast(_market.getMarket());
     }
 
     // This function should ONLY be called by the thread that has the timer.
@@ -232,7 +129,6 @@ public:
     bool has_started = false;
     bool project_end = false;
     std::unordered_map<uint32_t, std::string> usertag;
-    std::unordered_map<uint32_t, uint8_t> is_view;
 
     // Market
     Market _market;
