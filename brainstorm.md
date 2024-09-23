@@ -1,10 +1,8 @@
 BRAINSTORM
 
 To change so far:
-- change the messages in server, change up the protocols
 - currently, only need protocols: send task (and specify which task as well), receive task, send result, receive result
 - remove 'market', and make that the bulk of the project, where the combining happens.
-- remove uneeded files stemming from this.
 - write down, perhaps on paper, how everything interconnects in a mind map, and remove things slowly accordingly
 
 Plan:
@@ -19,6 +17,17 @@ Plan:
 - make a GUI
 - add in authentication,etc
 - create utility for user to OUTPUT their results -> this should be collated in a file, perhaps.
+
+POSSIBLE ISSUES / FEATURES WANTED:
+Heartbeat Mechanisms: Regular signals from volunteer nodes help monitor their status and detect failures promptly.
+Consensus Algorithms: Algorithms like Paxos or Raft ensure that distributed components agree on certain values or states, which is crucial for maintaining consistency across the system.
+Redundancy: Implementing redundant computations ensures that if a volunteer node fails, the task can be reassigned without losing progress.
+Elastic Resource Management: Dynamically allocate resources based on current demand and node availability.
+Priority Queues: Manage tasks with different priorities, ensuring critical computations are handled promptly.
+-> they get like 20 free functions to use, AND each one, you're allowed to specify priority
+-> e.g. if you need a certain part processed, the volunteer will prioritise it -> this will happen in 'market'
+Logging and Auditing: Keep detailed logs for troubleshooting, performance analysis, and security audits.
+Incentive Structures: Consider how to motivate volunteers to contribute their resources, possibly through gamification or recognition systems.
 
 C++ with boost.asio
 

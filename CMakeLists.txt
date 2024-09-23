@@ -17,12 +17,11 @@ set(IDIR "include/snowball")
 set(NDIR "include/nwk")
 
 add_executable(main 
-  src/main.cpp src/Market.cpp src/Init.cpp src/Stock.cpp src/Utilities.cpp
-  src/Project.cpp src/Player.cpp src/Project.cpp
+  src/main.cpp src/Market.cpp src/Init.cpp src/Utilities.cpp
+  src/Project.cpp src/Project.cpp
 
   ${IDIR}/Init.hpp ${IDIR}/Server.hpp ${IDIR}/Market.hpp ${IDIR}/Init.hpp
-  ${IDIR}/Client.hpp ${IDIR}/Shared.hpp ${IDIR}/Stock.hpp ${IDIR}/Utilities.hpp
-  ${IDIR}/Player.hpp
+  ${IDIR}/Client.hpp ${IDIR}/Shared.hpp ${IDIR}/Utilities.hpp
 
   ${NDIR}/Client.hpp ${NDIR}/Common.hpp ${NDIR}/Connection.hpp ${NDIR}/Message.hpp
   ${NDIR}/Server.hpp

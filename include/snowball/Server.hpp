@@ -111,14 +111,6 @@ public:
         msgBroadcast(data, nullptr);
     }
 
-    // This function should ONLY be called by the thread that has the timer.
-    // It will use the incoming messages queue. This is an EXCEPTION, to enable
-    // blocking and a more efficient singlethreaded market.
-    void sendUpdateMsg() {
-        nwk::owned_msg<CommandType> data;
-        data.message.header.id = CommandType::MarketUpdate;
-        m_qIn.push(data);
-    }
     // Only called by thread.
     void sendEndProjectMsg() {
         nwk::owned_msg<CommandType> data;

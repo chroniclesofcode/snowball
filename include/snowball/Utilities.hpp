@@ -14,17 +14,7 @@ enum class CommandType : uint32_t {
     MessageAll,
     ServerMessage,
     HelloMessage,
-    BuyOrder,
-    SellOrder,
-    GetStocks,
-    GetOwned,
-    ReportStock,
-    Balance,
-    Influence,
-    MarketUpdate,
     Username,
-    NotifyView,
-    DisplayView,
     EndProject
 };
 
