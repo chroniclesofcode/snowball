@@ -2,7 +2,7 @@
 #include <unordered_map>
 #include "nwk/Common.hpp"
 #include "nwk/Message.hpp"
-#include "snowball/Market.hpp"
+#include "snowball/Manager.hpp"
 #include "Shared.hpp"
 
 class Server : public nwk::Server_Interface<CommandType> {
@@ -44,7 +44,7 @@ protected:
                 std::cout << "[" << client->getId() << "] JOINED AS [" << username << "]" << std::endl;
                 usertag[client->getId()] = std::move(username);
                 std::string uname = usertag[client->getId()];
-                handleCode(client, _market.addPlayer(client->getId(), uname));
+                handleCode(client, _manager.addPlayer(client->getId(), uname));
                 break;
             }
             case CommandType::EndProject : {
@@ -54,7 +54,7 @@ protected:
                 data.header.id = CommandType::ServerMessage;
                 data << res;
                 msgBroadcast(data, nullptr);
-                handleCode(nullptr, _market.endProject());
+                handleCode(nullptr, _manager.endProject());
                 project_end = true;
                 nwk::msg<CommandType> endMsg;
                 endMsg.header.id = CommandType::EndProject;
@@ -68,6 +68,7 @@ protected:
     }
 
     void handleCode(std::shared_ptr<nwk::connection<CommandType>> client, ReturnCode code) {
+        /*
         if (code.message.size() > 0) {
             nwk::msg<CommandType> data;
             data.header.id = CommandType::ServerMessage;
@@ -80,6 +81,8 @@ protected:
             data << code.broadcast_message;
             msgBroadcast(data, client);
         }
+        */
+        return;
     }
     
     virtual void onClientDisconnect(std::shared_ptr<nwk::connection<CommandType>> client) override {
@@ -104,7 +107,7 @@ public:
     // Functions the Project can call to perform Server operations
 
     void sendStartMessage() {
-        _market.startProject();
+        _manager.startProject();
         nwk::msg<CommandType> data;
         data.header.id = CommandType::ServerMessage;
         data << "Project has started.\n"; // this will get memcpy-ed
@@ -122,6 +125,6 @@ public:
     bool project_end = false;
     std::unordered_map<uint32_t, std::string> usertag;
 
-    // Market
-    Market _market;
+    // Manager
+    Manager _manager;
 };

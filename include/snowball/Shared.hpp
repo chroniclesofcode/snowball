@@ -8,7 +8,7 @@
 #include "snowball/Client.hpp"
 #include "snowball/Shared.hpp"
 #include "snowball/Init.hpp"
-#include "snowball/Market.hpp"
+#include "snowball/Manager.hpp"
 #include "snowball/Project.hpp"
 #include <boost/asio.hpp>
 #include <boost/asio/ts/buffer.hpp>

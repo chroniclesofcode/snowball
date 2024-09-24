@@ -7,10 +7,10 @@
 #include <algorithm>
 #include "snowball/Utilities.hpp"
 
-class Market {
+class Manager {
 public:
-    Market();
-    ~Market();
+    Manager();
+    ~Manager();
 
     ReturnCode addPlayer(PlayerID playerID, std::string name);
     ReturnCode startProject();
