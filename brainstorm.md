@@ -105,6 +105,9 @@ from insider:
 - game -> project
 - market is actually the implemented main compute (where everything is combined)
 - client is actually the volunteer, when it receives a message, it will do a certain computation and send it back
+- instantiating market is instantiating DistributeProject class
+- running the process function will send a message to the server with the given parameters for the function
+- most things will happen inside of market/DistributeProject
 
 WHAT SHOULD HAPPEN:
 - project manager will import the snowball library into their project
