@@ -41,4 +41,4 @@ bool isNumeric(const std::string &str) {
 }
 
 
-ReturnCode::ReturnCode(uint8_t c, std::string s, std::string bs) : code{c}, message{s}, broadcast_message{bs} { }
+ReturnCode::ReturnCode(uint8_t c) : code{c} { }

@@ -25,8 +25,6 @@ bool isNumeric(const std::string &str);
 class ReturnCode {
 public:
     ReturnCode() = default;
-    ReturnCode(uint8_t c, std::string s, std::string bs = "");
-    uint8_t code;
-    std::string message;
-    std::string broadcast_message;
+    ReturnCode(uint8_t c);
+    uint8_t code = 0;
 };  
