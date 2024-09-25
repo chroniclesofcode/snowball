@@ -47,6 +47,17 @@ protected:
                 handleCode(client, _manager.addPlayer(client->getId(), uname));
                 break;
             }
+            case CommandType::IntVector : {
+                int sz = 0;
+                data >> sz;
+                std::vector<int> tmp;
+                for (int i = 0; i < sz; i++) {
+                    int x;
+                    data >> x;
+                    std::cout << "data: " << x << '\n';
+                }
+                break;
+            }
             case CommandType::EndProject : {
                 std::cout << "[SERVER] PROJECT END" << std::endl;
                 std::string res = "- - - - PROJECT END - - - -\n";

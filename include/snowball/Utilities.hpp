@@ -14,6 +14,7 @@ enum class CommandType : uint32_t {
     MessageAll,
     ServerMessage,
     HelloMessage,
+    IntVector,
     Username,
     EndProject
 };

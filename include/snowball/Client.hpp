@@ -39,6 +39,17 @@ private:
         send(data);
     }
 
+    void testSend() {
+        nwk::msg<CommandType> data;
+        data.header.id = CommandType::IntVector;
+        int beg = 12;
+        for (int i = beg; i >= 1; i--) {
+            data << i;
+        }
+        data << beg;
+        send(data);
+    }
+
     // HELPERS
 
     void notifyUsername() {
@@ -67,6 +78,8 @@ private:
             broadcastHello();
         } else if (split[0] == "help") {
             std::cout << "Possible commands: ping, hello, help. For more details, please consult README.md" << std::endl;
+        } else if (split[0] == "test") {
+            testSend();
         } else {
             std::cout << "Command not found. Please enter a valid command or type 'help' for all possible commands." << std::endl;
         }
