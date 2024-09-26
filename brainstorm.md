@@ -1,9 +1,15 @@
 BRAINSTORM
 
-To change so far:
-- currently, only need protocols: send task (and specify which task as well), receive task, send result, receive result
-- remove 'market', and make that the bulk of the project, where the combining happens.
-- write down, perhaps on paper, how everything interconnects in a mind map, and remove things slowly accordingly
+Protocols required:
+- Task1, Task2 ... Task20
+-> when a user receives these protocols, they will always receive a sequence number (ID) and some predetermined
+data by the project manager. They will perform calculations on this data, and send it back to the project manager
+via the SAME task. When the project manager receives it, they will receive a sequence number, and the results.
+- the PM will create a template with the data to be sent and receive via 20 functions called process_t1 .. process_t20.
+- The client will need to also have a distribute_project initialised so they can run these functions for the
+project manager. In essence, clients are event-based and will perform actions based on input, that's it.
+- A dilemma is how to return multiple things? Currently, a message can either contain many static data e.g.
+fixed number of ints, or one dynamically sized data structure, but it cannot contain multiple dynamic-data structures.
 
 Plan:
 - create a C++ client server which can send messages
