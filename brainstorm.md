@@ -9,7 +9,7 @@ via the SAME task. When the project manager receives it, they will receive a seq
 - The client will need to also have a distribute_project initialised so they can run these functions for the
 project manager. In essence, clients are event-based and will perform actions based on input, that's it.
 - A dilemma is how to return multiple things? Currently, a message can either contain many static data e.g.
-fixed number of ints, or one dynamically sized data structure, but it cannot contain multiple dynamic-data structures.
+fixed number of ints, or one dynamically sized data structure, but it cannot contain multiple dynamic-data structures -> we need a protocol for this, because it's TECHNICALLY feasible.
 
 Plan:
 - create a C++ client server which can send messages
