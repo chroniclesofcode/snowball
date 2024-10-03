@@ -11,6 +11,17 @@ project manager. In essence, clients are event-based and will perform actions ba
 - A dilemma is how to return multiple things? Currently, a message can either contain many static data e.g.
 fixed number of ints, or one dynamically sized data structure, but it cannot contain multiple dynamic-data structures -> we need a protocol for this, because it's TECHNICALLY feasible.
 
+Do we need a class called Task and they inherit from it? Maybe it is possible - they need to put their
+task in a POOL of tasks which is shared between client and server, so when client receives a string protocl
+e.g. protocl: ProcessTask, string: task1, it will go through the list of tasks, find the one with
+id: task1, and execute the function in it? My question is: is this slower? is it more cumbersome? is it even
+POSSIBLE? to do: investigate the template method for the functions. Investigate how to package all the info
+in the network ideally by the code, and not force the user to package and unbox.
+
+also-> how do we know who did the task1 and which task1 sent back is corresponding to? each task
+will need a SEQUENCE number that only the server knows - and this is how it communicates.
+Also, ideally -> callTask returns a future for async processing.
+
 Plan:
 - create a C++ client server which can send messages
 - these messages also need a protocol to determine whether it is computed data or not, and in what format we receive it
