@@ -1,0 +1,40 @@
+// compute.proto
+syntax = "proto3";
+
+package compute;
+
+// Message for a list of strings
+message StringList {
+  repeated string items = 1;
+}
+
+// Message for a list of floats
+message FloatList {
+  repeated float items = 1;
+}
+
+// Message for arguments
+message Arg {
+  oneof value {
+    int32 int_value = 1;
+    string string_value = 2;
+    StringList vector_value = 3;
+    FloatList float_vector_value = 4; // Added for vector of floats
+  }
+}
+
+// Message for task request
+message TaskRequest {
+  string task_name = 1;
+  repeated Arg args = 2;
+}
+
+// Message for task response
+message TaskResponse {
+  oneof result {
+    int32 int_result = 1;
+    string string_result = 2;
+    StringList vector_result = 3;
+    FloatList float_vector_result = 4; // Added for vector of floats
+  }
+}
