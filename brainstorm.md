@@ -22,6 +22,10 @@ also-> how do we know who did the task1 and which task1 sent back is correspondi
 will need a SEQUENCE number that only the server knows - and this is how it communicates.
 Also, ideally -> callTask returns a future for async processing.
 
+use google protobuf to create dynamic structures - make the user create these themselves and use it? i dont like
+making the manager have to use tech other than cpp, but it might be a necessary evil. or we can create a template for them, but it
+is less flexible. they will package their stuff and we'll ship it over the network for them.
+
 Plan:
 - create a C++ client server which can send messages
 - these messages also need a protocol to determine whether it is computed data or not, and in what format we receive it
