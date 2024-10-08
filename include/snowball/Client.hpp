@@ -42,9 +42,10 @@ private:
     }
 
     void testSend() {
-        compute::ComputeTest request;
-        request.set_num1(69);
-        request.set_num2(100009);
+        compute::StringList request;
+        request.add_stuff("yoyo whats up");
+        request.add_stuff("farewell my friend...");
+        request.add_stuff("no distractions");
         std::string ser;
         if (!request.SerializeToString(&ser)) std::cout << "ERROR Serializing\n";
         nwk::msg<CommandType> data;

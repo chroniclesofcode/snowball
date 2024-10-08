@@ -10,7 +10,7 @@ message ComputeTest {
 
 // Message for a list of strings
 message StringList {
-  repeated string items = 1;
+  repeated string stuff = 1;
 }
 
 // Message for a list of floats

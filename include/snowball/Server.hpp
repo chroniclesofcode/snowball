@@ -52,9 +52,13 @@ protected:
             case CommandType::TEST : {
                 std::string req;
                 data >> req;
-                compute::ComputeTest deser;
+                compute::StringList deser;
                 deser.ParseFromString(req);
-                std::cout << "[" << usertag[clientid] << "]: num1: " << deser.num1() << " num2: " << deser.num2() << '\n';
+                std::cout << "[" << usertag[clientid] << "]:";
+                for (int i = 0; i < deser.stuff_size(); i++) {
+                    std::cout << "\"" << deser.stuff(i) << "\" ";
+                }
+                std::cout << std::endl;
                 break;
             }
             case CommandType::EndProject : {
