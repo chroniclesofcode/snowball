@@ -22,6 +22,19 @@ also-> how do we know who did the task1 and which task1 sent back is correspondi
 will need a SEQUENCE number that only the server knows - and this is how it communicates.
 Also, ideally -> callTask returns a future for async processing.
 
+use google protobuf to create dynamic structures - make the user create these themselves and use it? i dont like
+making the manager have to use tech other than cpp, but it might be a necessary evil. or we can create a template for them, but it
+is less flexible. they will package their stuff and we'll ship it over the network for them.
+
+to contemplate: do we have protocols for task1, task2 etc or do we let the user create a bunch of different tasks, and add them to a vector.
+then when we request a task, we request a string and a priority, then we will search our map of functions for that function, execute and send it
+back with the same sequence number? both work and have pros and cons. surprisingly, the fixed protocol
+may be a bit faster! Investigate if you can use CRTP as well
+
+how do sequences happen? you will send out a task to someone which is encapsulated in a promise. your main thread will just loop, waiting for
+receptions. when the task returns back, it will loop through a vector of promises and fulfil them! so the user can write code
+using futures for the data. that probaaably works best- but will need to investigate pros and cons.
+
 Plan:
 - create a C++ client server which can send messages
 - these messages also need a protocol to determine whether it is computed data or not, and in what format we receive it
