@@ -1,6 +1,8 @@
 #pragma once
 #include "snowball/Shared.hpp"
 
+#include "compute.pb.h"
+
 class Client : public nwk::Client_Interface<CommandType> {
 public:
     std::string username;
@@ -40,13 +42,14 @@ private:
     }
 
     void testSend() {
+        compute::ComputeTest request;
+        request.set_num1(69);
+        request.set_num2(100009);
+        std::string ser;
+        if (!request.SerializeToString(&ser)) std::cout << "ERROR Serializing\n";
         nwk::msg<CommandType> data;
-        data.header.id = CommandType::IntVector;
-        int beg = 12;
-        for (int i = beg; i >= 1; i--) {
-            data << i;
-        }
-        data << beg;
+        data.header.id = CommandType::TEST;
+        data << ser;
         send(data);
     }
 

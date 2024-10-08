@@ -5,6 +5,8 @@
 #include "snowball/Manager.hpp"
 #include "Shared.hpp"
 
+#include "compute.pb.h"
+
 class Server : public nwk::Server_Interface<CommandType> {
 public:
     Server(uint16_t nPort) : nwk::Server_Interface<CommandType>(nPort) {
@@ -47,15 +49,12 @@ protected:
                 handleCode(client, _manager.addPlayer(client->getId(), uname));
                 break;
             }
-            case CommandType::IntVector : {
-                int sz = 0;
-                data >> sz;
-                std::vector<int> tmp;
-                for (int i = 0; i < sz; i++) {
-                    int x;
-                    data >> x;
-                    std::cout << "data: " << x << '\n';
-                }
+            case CommandType::TEST : {
+                std::string req;
+                data >> req;
+                compute::ComputeTest deser;
+                deser.ParseFromString(req);
+                std::cout << "[" << usertag[clientid] << "] num1: " << deser.num1() << " num2: " << deser.num2() << '\n';
                 break;
             }
             case CommandType::EndProject : {

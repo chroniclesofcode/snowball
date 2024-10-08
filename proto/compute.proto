@@ -3,6 +3,11 @@ syntax = "proto3";
 
 package compute;
 
+message ComputeTest {
+  int32 num1 = 1;
+  int32 num2 = 2;
+}
+
 // Message for a list of strings
 message StringList {
   repeated string items = 1;
