@@ -54,7 +54,7 @@ protected:
                 data >> req;
                 compute::ComputeTest deser;
                 deser.ParseFromString(req);
-                std::cout << "[" << usertag[clientid] << "] num1: " << deser.num1() << " num2: " << deser.num2() << '\n';
+                std::cout << "[" << usertag[clientid] << "]: num1: " << deser.num1() << " num2: " << deser.num2() << '\n';
                 break;
             }
             case CommandType::EndProject : {
