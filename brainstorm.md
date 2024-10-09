@@ -11,20 +11,16 @@ project manager. In essence, clients are event-based and will perform actions ba
 - A dilemma is how to return multiple things? Currently, a message can either contain many static data e.g.
 fixed number of ints, or one dynamically sized data structure, but it cannot contain multiple dynamic-data structures -> we need a protocol for this, because it's TECHNICALLY feasible.
 
-Do we need a class called Task and they inherit from it? Maybe it is possible - they need to put their
-task in a POOL of tasks which is shared between client and server, so when client receives a string protocl
-e.g. protocl: ProcessTask, string: task1, it will go through the list of tasks, find the one with
-id: task1, and execute the function in it? My question is: is this slower? is it more cumbersome? is it even
-POSSIBLE? to do: investigate the template method for the functions. Investigate how to package all the info
-in the network ideally by the code, and not force the user to package and unbox.
-
-also-> how do we know who did the task1 and which task1 sent back is corresponding to? each task
-will need a SEQUENCE number that only the server knows - and this is how it communicates.
-Also, ideally -> callTask returns a future for async processing.
-
-use google protobuf to create dynamic structures - make the user create these themselves and use it? i dont like
-making the manager have to use tech other than cpp, but it might be a necessary evil. or we can create a template for them, but it
-is less flexible. they will package their stuff and we'll ship it over the network for them.
+Google protobuf -> user creates tasks in protobuf -> we will package it into a taskrequest type of
+structure, which will contain the binary of the class as well and sequence number.
+We have a 
+handler class -> managers will inherit from this handler to create their task1, task2s
+we'll have a dispatcher class that will call the handler->execute(), as well as manage networks
+at the beginning, you will need to manually register each of your classes with a string for name, and instance.
+-> so basically, the client will always have an instance of all the classes, ready to execute with input/output.
+-> the server doesn't need these instances, they just call a function, and it will already have a func that networks
+for them.
+-> server requests something using a string and payload.
 
 to contemplate: do we have protocols for task1, task2 etc or do we let the user create a bunch of different tasks, and add them to a vector.
 then when we request a task, we request a string and a priority, then we will search our map of functions for that function, execute and send it
