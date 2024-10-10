@@ -6,7 +6,8 @@ package compute;
 
 message TaskRequest {
     string task_type = 1;
-    google.protobuf.Any payload = 2;
+    string payload = 2;
+    //google.protobuf.Any payload = 2;
 }
 
 // Message for a list of strings
@@ -14,3 +15,7 @@ message StringList {
   repeated string stuff = 1;
 }
 
+message ExampleTask {
+    int32 num1 = 1;
+    int32 num2 = 2;
+}

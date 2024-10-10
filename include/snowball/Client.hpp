@@ -42,6 +42,12 @@ private:
     }
 
     void testSend() {
+        nwk::msg<CommandType> data;
+        data.header.id = CommandType::TEST;
+        send(data);
+    }
+
+    void sendExample() {
         compute::StringList request;
         request.add_stuff("yoyo whats up");
         request.add_stuff("farewell my friend...");
@@ -124,6 +130,10 @@ private:
                 }
                 case CommandType::Username: {
                     notifyUsername();
+                    break;
+                }
+                case CommandType::TaskRequest: {
+                    std::cout << "Received Task...!" << std::endl;
                     break;
                 }
                 case CommandType::EndProject: {

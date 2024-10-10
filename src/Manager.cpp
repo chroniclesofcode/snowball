@@ -19,3 +19,7 @@ ReturnCode Manager::startProject() {
 ReturnCode Manager::endProject() {
     return ReturnCode(0);
 }
+
+void Manager::sendExample() {
+    
+}

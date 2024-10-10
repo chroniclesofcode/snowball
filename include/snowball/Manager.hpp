@@ -16,6 +16,6 @@ public:
     ReturnCode addPlayer(PlayerID playerID, std::string name);
     ReturnCode startProject();
     ReturnCode endProject();
+    void sendExample();
 private:
-    TaskRegistry registry;
 };

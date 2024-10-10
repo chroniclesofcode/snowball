@@ -50,6 +50,25 @@ protected:
                 break;
             }
             case CommandType::TEST : {
+                compute::ExampleTask example;
+                example.set_num1(34);
+                example.set_num2(69);
+
+                std::string ser, to_send;
+                example.SerializeToString(&ser);
+
+                compute::TaskRequest task;
+                task.set_task_type("test");
+                task.set_payload(ser);
+                task.SerializeToString(&to_send);
+
+                nwk::msg<CommandType> tmp;
+                tmp.header.id = CommandType::TaskRequest;
+                tmp << to_send;
+                client->send(tmp);
+                break;
+            }
+            case CommandType::CompletedTask : {
                 std::string req;
                 data >> req;
                 compute::StringList deser;
@@ -59,9 +78,6 @@ protected:
                     std::cout << "\"" << deser.stuff(i) << "\" ";
                 }
                 std::cout << std::endl;
-                break;
-            }
-            case CommandType::CompletedTask : {
                 break;
             }
             case CommandType::EndProject : {
