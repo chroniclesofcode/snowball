@@ -61,6 +61,9 @@ protected:
                 std::cout << std::endl;
                 break;
             }
+            case CommandType::CompletedTask : {
+                break;
+            }
             case CommandType::EndProject : {
                 std::cout << "[SERVER] PROJECT END" << std::endl;
                 std::string res = "- - - - PROJECT END - - - -\n";

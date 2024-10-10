@@ -9,11 +9,6 @@ message TaskRequest {
     google.protobuf.Any payload = 2;
 }
 
-message ComputeTest {
-  int32 num1 = 1;
-  int32 num2 = 2;
-}
-
 // Message for a list of strings
 message StringList {
   repeated string stuff = 1;

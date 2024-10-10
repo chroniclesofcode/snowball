@@ -47,7 +47,9 @@ private:
         request.add_stuff("farewell my friend...");
         request.add_stuff("no distractions");
         std::string ser;
-        if (!request.SerializeToString(&ser)) std::cout << "ERROR Serializing\n";
+        if (!request.SerializeToString(&ser)) {
+            std::cout << "ERROR Serializing\n";
+        }
         nwk::msg<CommandType> data;
         data.header.id = CommandType::TEST;
         data << ser;

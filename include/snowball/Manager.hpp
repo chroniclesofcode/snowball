@@ -5,6 +5,7 @@
 #include <random>
 #include <unordered_map>
 #include <algorithm>
+#include "snowball/TaskRegistry.hpp"
 #include "snowball/Utilities.hpp"
 
 class Manager {
@@ -16,4 +17,5 @@ public:
     ReturnCode startProject();
     ReturnCode endProject();
 private:
+    TaskRegistry registry;
 };
