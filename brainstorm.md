@@ -11,6 +11,8 @@ project manager. In essence, clients are event-based and will perform actions ba
 - A dilemma is how to return multiple things? Currently, a message can either contain many static data e.g.
 fixed number of ints, or one dynamically sized data structure, but it cannot contain multiple dynamic-data structures -> we need a protocol for this, because it's TECHNICALLY feasible.
 
+
+
 Google protobuf -> user creates tasks in protobuf -> we will package it into a taskrequest type of
 structure, which will contain the binary of the class as well and sequence number.
 We have a 
@@ -22,7 +24,14 @@ at the beginning, you will need to manually register each of your classes with a
 for them.
 -> server requests something using a string and payload.
 
-to contemplate: do we have protocols for task1, task2 etc or do we let the user create a bunch of different tasks, and add them to a vector.
+TO CONTEMPLATE:
+
+get manager to run on a separate thread, send a message to boost.asio on the server side (aka itself) when
+it wants a task to be distributed. The server will then ship off the task, which comes back complete, and
+give it back to the manager via a queue? network? idk. We also want to wrap this whole process in a 
+std::future or something.
+
+do we have protocols for task1, task2 etc or do we let the user create a bunch of different tasks, and add them to a vector.
 then when we request a task, we request a string and a priority, then we will search our map of functions for that function, execute and send it
 back with the same sequence number? both work and have pros and cons. surprisingly, the fixed protocol
 may be a bit faster! Investigate if you can use CRTP as well
