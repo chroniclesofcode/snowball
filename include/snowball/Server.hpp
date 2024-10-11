@@ -69,10 +69,17 @@ protected:
                 break;
             }
             case CommandType::CompletedTask : {
-                std::string req;
-                data >> req;
+                std::string task;
+                data >> task;
+                compute::TaskRequest result;
+                result.ParseFromString(task);
+
+                // TO FIX:
+                // Needs to be more generic, not a StringList, but a message
+                // then, using the task_type (registered), extract the return class 
+                // and give it back to the project manager's combine() function.
                 compute::StringList deser;
-                deser.ParseFromString(req);
+                deser.ParseFromString(result.payload());
                 std::cout << "[" << usertag[clientid] << "]:";
                 for (int i = 0; i < deser.stuff_size(); i++) {
                     std::cout << "\"" << deser.stuff(i) << "\" ";

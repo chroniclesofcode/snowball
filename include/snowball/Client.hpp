@@ -1,5 +1,6 @@
 #pragma once
 #include "snowball/Shared.hpp"
+#include "snowball/TaskRegistry.hpp"
 
 #include "compute.pb.h"
 
@@ -134,6 +135,27 @@ private:
                 }
                 case CommandType::TaskRequest: {
                     std::cout << "Received Task...!" << std::endl;
+                    std::string encoded_task;
+                    dmsg >> encoded_task;
+                    compute::TaskRequest req;
+                    req.ParseFromString(encoded_task);
+
+                    // We don't know the type - it depends on what the actual request
+                    // is... We need some sort of registry to instantiate the messages
+                    // dynamically based on the task_type of the taskrequest.
+                    // Currently, we force the PM to parse the string themselves using
+                    // our helper functions.
+                    std::string pl = req.payload();
+                    std::string encoded_result = _registry.getHandler(req.task_type())->execute(pl);
+                    
+                    req.set_payload(encoded_result);
+                    std::string encoded_request;
+                    req.SerializeToString(&encoded_request);
+
+                    nwk::msg<CommandType> data;
+                    data.header.id = CommandType::CompletedTask;
+                    data << encoded_request;
+                    send(data);
                     break;
                 }
                 case CommandType::EndProject: {
@@ -147,4 +169,6 @@ private:
             }
         }
     }
+private:
+    TaskRegistry _registry;
 };

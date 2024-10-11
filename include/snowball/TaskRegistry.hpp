@@ -12,12 +12,12 @@ public:
     }
 
     void registerTask(const std::string &type, std::shared_ptr<TaskHandler> task) {
-        handlers[type] = task;
+        _handlers[type] = task;
     }
     std::shared_ptr<TaskHandler> getHandler(const std::string &type) {
-        auto it = handlers.find(type);
-        if (it == handlers.end()) return nullptr;
+        auto it = _handlers.find(type);
+        if (it == _handlers.end()) return nullptr;
         return it->second;
     }
-    std::unordered_map<std::string, std::shared_ptr<TaskHandler>> handlers;
+    std::unordered_map<std::string, std::shared_ptr<TaskHandler>> _handlers;
 };
