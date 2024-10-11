@@ -47,6 +47,9 @@ set(SOURCE_FILES
   src/Init.cpp 
   src/Utilities.cpp
   src/Project.cpp 
+
+  user/TaskRegistry.cpp
+
   ${PROTO_SRCS}
 )
 
@@ -57,14 +60,15 @@ set(HEADER_FILES
   include/snowball/Client.hpp 
   include/snowball/Shared.hpp 
   include/snowball/Utilities.hpp
-  include/snowball/ExampleHandler.hpp
   include/snowball/TaskHandler.hpp
-  include/snowball/TaskRegistry.hpp
   include/nwk/Client.hpp 
   include/nwk/Common.hpp 
   include/nwk/Connection.hpp 
   include/nwk/Message.hpp
   include/nwk/Server.hpp
+
+  user/ExampleHandler.hpp
+  
   ${PROTO_HDRS}
 )
 

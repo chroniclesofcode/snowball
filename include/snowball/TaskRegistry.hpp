@@ -3,13 +3,14 @@
 #include <unordered_map>
 #include <memory>
 #include "snowball/TaskHandler.hpp"
-#include "snowball/ExampleHandler.hpp"
 
 class TaskRegistry {
 public:
     TaskRegistry() {
-        registerTask("test", std::make_shared<ExampleHandler>());
+        init();
     }
+
+    void init(); // implemented in cpp file
 
     void registerTask(const std::string &type, std::shared_ptr<TaskHandler> task) {
         _handlers[type] = task;
