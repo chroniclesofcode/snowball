@@ -7,7 +7,7 @@
 
 class ExampleHandler : public TaskHandler {
     std::string execute(std::string &msg) {
-        std::cout << "For some reason this ran!" << std::endl;
+        // REQUIRED: at the beginning
         // Need to use DeserializeTask into your object (inherited from TaskHandler)
         compute::ExampleTask task;
         DeserializeTask(msg, task);
@@ -19,6 +19,7 @@ class ExampleHandler : public TaskHandler {
         ret.add_stuff("your num1 is: " + std::to_string(task.num1()));
         ret.add_stuff("your num2 is: " + std::to_string(task.num2()));
 
+        // REQUIRED: at the end
         // Need to return SerializeTask (inherited from TaskHandler)
         return SerializeTask(ret);
     }

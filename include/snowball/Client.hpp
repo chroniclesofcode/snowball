@@ -48,19 +48,17 @@ private:
         send(data);
     }
 
-    void sendExample() {
-        compute::StringList request;
-        request.add_stuff("yoyo whats up");
-        request.add_stuff("farewell my friend...");
-        request.add_stuff("no distractions");
-        std::string ser;
-        if (!request.SerializeToString(&ser)) {
-            std::cout << "ERROR Serializing\n";
-        }
-        nwk::msg<CommandType> data;
-        data.header.id = CommandType::TEST;
-        data << ser;
-        send(data);
+    std::string processTask(std::string &encoded_task) {
+        compute::TaskRequest req;
+        req.ParseFromString(encoded_task);
+
+        std::string pl = req.payload();
+        std::string encoded_result = _registry.getHandler(req.task_type())->execute(pl);
+        
+        req.set_payload(encoded_result);
+        std::string encoded_request;
+        req.SerializeToString(&encoded_request);
+        return encoded_request;
     }
 
     // HELPERS
@@ -137,24 +135,12 @@ private:
                     std::cout << "Received Task...!" << std::endl;
                     std::string encoded_task;
                     dmsg >> encoded_task;
-                    compute::TaskRequest req;
-                    req.ParseFromString(encoded_task);
-
-                    // We don't know the type - it depends on what the actual request
-                    // is... We need some sort of registry to instantiate the messages
-                    // dynamically based on the task_type of the taskrequest.
-                    // Currently, we force the PM to parse the string themselves using
-                    // our helper functions.
-                    std::string pl = req.payload();
-                    std::string encoded_result = _registry.getHandler(req.task_type())->execute(pl);
                     
-                    req.set_payload(encoded_result);
-                    std::string encoded_request;
-                    req.SerializeToString(&encoded_request);
+                    std::string completed_task = processTask(encoded_task);
 
                     nwk::msg<CommandType> data;
                     data.header.id = CommandType::CompletedTask;
-                    data << encoded_request;
+                    data << completed_task;
                     send(data);
                     break;
                 }
