@@ -3,9 +3,11 @@
 #include <string>
 #include <cstdint>
 #include <string>
+#include <map>
 
-using Money = int32_t;
-using PlayerID = uint32_t;
+using SequenceID = int32_t;
+using ClientID = int32_t;
+
 
 enum class CommandType : uint32_t {
     ServerAccept,
