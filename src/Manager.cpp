@@ -8,7 +8,7 @@ Manager::Manager() {
 
 Manager::~Manager() = default;
 
-ReturnCode Manager::addPlayer(PlayerID playerID, std::string name) {
+ReturnCode Manager::addClient(ClientID id, std::string name) {
     return ReturnCode(0);
 }
 

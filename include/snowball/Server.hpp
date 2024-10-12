@@ -46,7 +46,7 @@ protected:
                 std::cout << "[" << client->getId() << "] JOINED AS [" << username << "]" << std::endl;
                 usertag[client->getId()] = std::move(username);
                 std::string uname = usertag[client->getId()];
-                handleCode(client, _manager.addPlayer(client->getId(), uname));
+                handleCode(client, _manager.addClient(client->getId(), uname));
                 break;
             }
             case CommandType::TEST : {
