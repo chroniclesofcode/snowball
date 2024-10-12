@@ -13,19 +13,17 @@ class Server;
 
 class Manager {
 public:
-    Manager(Server &s);
+    Manager(Server* s);
     ~Manager();
 
     ReturnCode addClient(ClientID id, std::string name);
     ReturnCode startProject();
     ReturnCode endProject();
     void sendExample();
-
-
     void distributeTask();
 
 private:
-    Server& _server;
+    Server* _server;
 
     // Map of volunteers
     

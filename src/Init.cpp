@@ -1,4 +1,6 @@
 #include "snowball/Shared.hpp"
+#include "snowball/Project.hpp"
+#include "snowball/Client.hpp"
 
 // #define SERVER "192.168.86.81" // If you are host, put local IP
 #define PORTNUM 60000

@@ -1,9 +1,13 @@
 #include "snowball/Project.hpp"
+#include "snowball/Server.hpp"
+#include "snowball/Manager.hpp"
+
+Project::Project(uint16_t port) : _server{port} {}
 
 void Project::start() {
         _server.start();
-        Manager manager(_server);
-        _server._manager = &manager;
+        Manager manager(&_server);
+        _server.setManager(&manager);
         std::cout << "Waiting for volunteers to join the project! When volunteers have joined, please type 'start' to begin the project." << std::endl;
 
         constexpr int MIN_PLAYERS = 1;

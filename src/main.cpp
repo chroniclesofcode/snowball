@@ -1,4 +1,5 @@
 #include "snowball/Shared.hpp"
+#include "snowball/Init.hpp"
 namespace asio = boost::asio;
 
 int main(int argc, char **argv) {

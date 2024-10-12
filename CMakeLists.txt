@@ -47,6 +47,7 @@ set(SOURCE_FILES
   src/Init.cpp 
   src/Utilities.cpp
   src/Project.cpp 
+  src/Server.cpp
 
   user/TaskRegistry.cpp
 
@@ -68,7 +69,7 @@ set(HEADER_FILES
   include/nwk/Server.hpp
 
   user/ExampleHandler.hpp
-  
+
   ${PROTO_HDRS}
 )
 

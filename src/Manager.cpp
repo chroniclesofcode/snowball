@@ -4,7 +4,7 @@
 #include "snowball/Utilities.hpp"
 #include "snowball/Server.hpp"
 
-Manager::Manager(Server &s) : _server{s} {}
+Manager::Manager(Server *s) : _server{s} {}
 
 Manager::~Manager() = default;
 
