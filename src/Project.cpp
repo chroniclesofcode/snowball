@@ -2,6 +2,8 @@
 
 void Project::start() {
         _server.start();
+        Manager manager(_server);
+        _server._manager = &manager;
         std::cout << "Waiting for volunteers to join the project! When volunteers have joined, please type 'start' to begin the project." << std::endl;
 
         constexpr int MIN_PLAYERS = 1;
@@ -28,8 +30,16 @@ void Project::start() {
             _server.update(-1, false); // false means we don't block until a message
         }
 
+        auto managerInit = [&]() {
+            manager.startProject();
+        };
+
+        std::thread managerStart(managerInit);
+
         while (!_server.project_end) {
             // block until message
             _server.update(-1, true);
         }
+
+        if (managerStart.joinable()) managerStart.join();
     }

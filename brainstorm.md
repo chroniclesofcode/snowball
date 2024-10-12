@@ -1,16 +1,22 @@
 BRAINSTORM
 
-Protocols required:
-- Task1, Task2 ... Task20
--> when a user receives these protocols, they will always receive a sequence number (ID) and some predetermined
-data by the project manager. They will perform calculations on this data, and send it back to the project manager
-via the SAME task. When the project manager receives it, they will receive a sequence number, and the results.
-- the PM will create a template with the data to be sent and receive via 20 functions called process_t1 .. process_t20.
-- The client will need to also have a distribute_project initialised so they can run these functions for the
-project manager. In essence, clients are event-based and will perform actions based on input, that's it.
-- A dilemma is how to return multiple things? Currently, a message can either contain many static data e.g.
-fixed number of ints, or one dynamically sized data structure, but it cannot contain multiple dynamic-data structures -> we need a protocol for this, because it's TECHNICALLY feasible.
-
+To-do:
+- split manager off into a different thread that can communicate with main thread
+- it will be via sending messages into the server's queue, the server will be responsible
+for distributing these to clients
+- manager will need to run it's main() function which does all the combining, and request
+sending off
+- use CRTP for manager, since they will need to implement, but no polymorphic capabilities required
+- manager will also need to maintain a list of all new connections! the server will need to tell
+  the manager as you go via some communication process. The manager will then decide who to
+  ship each task off to.
+- server will need to keep track of number of tasks each client has, and distribute tasks
+according to their priority
+- create some wrapper functions that will return a promise/future back to the user and
+ship their request off to a volunteer
+- create sequence numbers. The task registry will need to keep track of the sequence
+numbers of each task, as well as when tasks come back, the futures will also need to
+get updated correctly as well
 
 
 Google protobuf -> user creates tasks in protobuf -> we will package it into a taskrequest type of
@@ -26,19 +32,11 @@ for them.
 
 TO CONTEMPLATE:
 
-get manager to run on a separate thread, send a message to boost.asio on the server side (aka itself) when
-it wants a task to be distributed. The server will then ship off the task, which comes back complete, and
-give it back to the manager via a queue? network? idk. We also want to wrap this whole process in a 
-std::future or something.
-
-do we have protocols for task1, task2 etc or do we let the user create a bunch of different tasks, and add them to a vector.
-then when we request a task, we request a string and a priority, then we will search our map of functions for that function, execute and send it
-back with the same sequence number? both work and have pros and cons. surprisingly, the fixed protocol
-may be a bit faster! Investigate if you can use CRTP as well
-
 how do sequences happen? you will send out a task to someone which is encapsulated in a promise. your main thread will just loop, waiting for
 receptions. when the task returns back, it will loop through a vector of promises and fulfil them! so the user can write code
 using futures for the data. that probaaably works best- but will need to investigate pros and cons.
+late-game, each incoming connection should probably communicate their strength of processing so that we can
+arrange tasks accordingly.
 
 Plan:
 - create a C++ client server which can send messages

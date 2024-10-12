@@ -8,9 +8,11 @@
 #include "snowball/TaskRegistry.hpp"
 #include "snowball/Utilities.hpp"
 
+class Server;
+
 class Manager {
 public:
-    Manager();
+    Manager(Server &s);
     ~Manager();
 
     ReturnCode addPlayer(PlayerID playerID, std::string name);
@@ -18,4 +20,5 @@ public:
     ReturnCode endProject();
     void sendExample();
 private:
+    Server& _server;
 };

@@ -2,10 +2,11 @@
 #include <unordered_map>
 #include "nwk/Common.hpp"
 #include "nwk/Message.hpp"
-#include "snowball/Manager.hpp"
 #include "Shared.hpp"
 
 #include "compute.pb.h"
+
+class Manager;
 
 class Server : public nwk::Server_Interface<CommandType> {
 public:
@@ -46,7 +47,7 @@ protected:
                 std::cout << "[" << client->getId() << "] JOINED AS [" << username << "]" << std::endl;
                 usertag[client->getId()] = std::move(username);
                 std::string uname = usertag[client->getId()];
-                handleCode(client, _manager.addPlayer(client->getId(), uname));
+                handleCode(client, _manager->addPlayer(client->getId(), uname));
                 break;
             }
             case CommandType::TEST : {
@@ -95,7 +96,7 @@ protected:
                 data.header.id = CommandType::ServerMessage;
                 data << res;
                 msgBroadcast(data, nullptr);
-                handleCode(nullptr, _manager.endProject());
+                handleCode(nullptr, _manager->endProject());
                 project_end = true;
                 nwk::msg<CommandType> endMsg;
                 endMsg.header.id = CommandType::EndProject;
@@ -148,7 +149,7 @@ public:
     // Functions the Project can call to perform Server operations
 
     void sendStartMessage() {
-        _manager.startProject();
+        _manager->startProject();
         nwk::msg<CommandType> data;
         data.header.id = CommandType::ServerMessage;
         data << "Project has started.\n"; // this will get memcpy-ed
@@ -166,6 +167,5 @@ public:
     bool project_end = false;
     std::unordered_map<uint32_t, std::string> usertag;
 
-    // Manager
-    Manager _manager;
+    Manager* _manager;
 };
