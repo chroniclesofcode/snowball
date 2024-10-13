@@ -7,6 +7,7 @@
 
 class ExampleHandler : public TaskHandler {
     std::string execute(std::string &msg) {
+        std::cout << "EXECUTED!" << std::endl;
         // REQUIRED: at the beginning
         // Need to use DeserializeTask into your object (inherited from TaskHandler)
         compute::ExampleTask task;

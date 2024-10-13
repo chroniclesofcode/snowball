@@ -18,6 +18,12 @@ ship their request off to a volunteer
 numbers of each task, as well as when tasks come back, the futures will also need to
 get updated correctly as well
 
+TO IMPLEMENT:
+- distribute task needs rework into returning a future and adding it to a datastructure
+- processTasks also needs to implement completed tasks/matching them up and fulfilling a future
+- processTasks (queue pulling/pushing in manager) needs to assign tasks to active/inactive users
+via username or whatever.
+- if a username already exists, reject it
 
 Google protobuf -> user creates tasks in protobuf -> we will package it into a taskrequest type of
 structure, which will contain the binary of the class as well and sequence number.

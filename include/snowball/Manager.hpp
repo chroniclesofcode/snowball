@@ -1,12 +1,12 @@
 #pragma once
 #include <vector>
-#include <list>
 #include <string>
 #include <random>
+#include <unordered_set>
 #include <unordered_map>
-#include <algorithm>
 #include "snowball/TaskRegistry.hpp"
 #include "snowball/Utilities.hpp"
+#include "chroniqueue/spsc_queue.hpp"
 #include "Volunteer.hpp"
 
 class Server;
@@ -16,10 +16,15 @@ public:
     Manager(Server* s);
     ~Manager();
 
+    // To-Do:
     ReturnCode addClient(ClientID id, std::string name);
+    ReturnCode removeClient(ClientID id, std::string name);
+
     ReturnCode startProject();
     ReturnCode endProject();
-    void distributeTask();
+
+    void processQueues();
+    void distributeTask(std::string task_type, google::protobuf::Message &msg);
 
     void mainFunction();
 
@@ -28,10 +33,10 @@ private:
 
     // Map of volunteers
     
-    std::unordered_set<ClientID> active_volunteers;
-    std::unordered_set<ClientID> inactive_volunteers;
-    std::unordered_map<ClientID, Volunteer> volunteers;
-    std::unordered_map<SequenceID, Task> active_tasks;
+    std::unordered_set<ClientID> _active_volunteers;
+    std::unordered_set<ClientID> _inactive_volunteers;
+    std::unordered_map<ClientID, Volunteer> _volunteers;
+    std::unordered_map<SequenceID, Task> _active_tasks;
 
 
     // Queue for distributing tasks
@@ -41,4 +46,7 @@ private:
     // the future. the manager on a seperate thread will wait for something to come into the queue, when it comes into
     // queue it will take from the queue and run distribute task on it, and add it to active tasks. distribute tasks
     // will find a person who is least active and send it to them to process.
+    const int END_QUEUE = 0;
+    chroniqueue::spsc_queue<compute::TaskRequest> _qIn = chroniqueue::spsc_queue<compute::TaskRequest>(12);
+    chroniqueue::spsc_queue<compute::TaskRequest> _qOut = chroniqueue::spsc_queue<compute::TaskRequest>(12);
 };

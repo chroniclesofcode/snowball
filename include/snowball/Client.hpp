@@ -131,7 +131,7 @@ private:
                     notifyUsername();
                     break;
                 }
-                case CommandType::TaskRequest: {
+                case CommandType::RequestTask: {
                     std::cout << "Received Task...!" << std::endl;
                     std::string encoded_task;
                     dmsg >> encoded_task;

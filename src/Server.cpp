@@ -1,5 +1,6 @@
 #include "snowball/Server.hpp"
 #include "snowball/Manager.hpp"
+#include "snowball/Logger.hpp"
 
 Server::Server(uint16_t nPort) : nwk::Server_Interface<CommandType>(nPort) {}
 
@@ -34,6 +35,7 @@ void Server::onMsg(std::shared_ptr<nwk::connection<CommandType>> client, nwk::ms
             std::string username;
             data >> username;
             std::cout << "[" << client->getId() << "] JOINED AS [" << username << "]" << std::endl;
+            userclient[username] = client;
             usertag[client->getId()] = std::move(username);
             std::string uname = usertag[client->getId()];
             handleCode(client, _manager->addClient(client->getId(), uname));
@@ -49,11 +51,12 @@ void Server::onMsg(std::shared_ptr<nwk::connection<CommandType>> client, nwk::ms
 
             compute::TaskRequest task;
             task.set_task_type("test");
+            task.set_sequence_num(50);
             task.set_payload(ser);
             task.SerializeToString(&to_send);
 
             nwk::msg<CommandType> tmp;
-            tmp.header.id = CommandType::TaskRequest;
+            tmp.header.id = CommandType::RequestTask;
             tmp << to_send;
             client->send(tmp);
             break;
@@ -64,10 +67,6 @@ void Server::onMsg(std::shared_ptr<nwk::connection<CommandType>> client, nwk::ms
             compute::TaskRequest result;
             result.ParseFromString(task);
 
-            // TO FIX:
-            // Needs to be more generic, not a StringList, but a message
-            // then, using the task_type (registered), extract the return class 
-            // and give it back to the project manager's combine() function.
             std::string pl = result.payload();
             compute::StringList deser;
             deser.ParseFromString(pl);
@@ -132,6 +131,23 @@ void Server::onClientValidated(std::shared_ptr<nwk::connection<CommandType>> cli
     nwk::msg<CommandType> data;
     data.header.id = CommandType::Username;
     client->send(data);
+}
+
+void Server::sendTask(std::string username, compute::TaskRequest& task) {
+    std::string to_send;
+    task.SerializeToString(&to_send);
+
+    nwk::msg<CommandType> tmp;
+    tmp.header.id = CommandType::RequestTask;
+    tmp << to_send;
+    // send user the task
+    auto it = userclient.find(username);
+    if (it != userclient.end()) {
+        LOGGER("Sending to: " + username);
+        it->second->send(tmp);
+    } else {
+        LOGGER("Could not find " + username + " to send to.");
+    }
 }
 
 // Functions the Project can call to perform Server operations

@@ -24,6 +24,8 @@ public:
 
     virtual void onClientValidated(std::shared_ptr<nwk::connection<CommandType>> client) override;
 
+    void sendTask(std::string username, compute::TaskRequest& task);
+
     // Functions the Project can call to perform Server operations
 
     void sendStartMessage();
@@ -37,5 +39,6 @@ public:
     bool has_started = false;
     bool project_end = false;
     std::unordered_map<uint32_t, std::string> usertag;
+    std::unordered_map<std::string, std::shared_ptr<nwk::connection<CommandType>>> userclient;
     Manager* _manager;
 };
