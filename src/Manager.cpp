@@ -14,13 +14,11 @@ ReturnCode Manager::addClient(ClientID id, std::string name) {
 
 ReturnCode Manager::startProject() {
     std::cout << "holy smokes... project started!" << std::endl;
+    mainFunction();
     return ReturnCode(0);
 }
 
 ReturnCode Manager::endProject() {
+    std::cout << "holy smokes... project ended :(" << std::endl;
     return ReturnCode(0);
-}
-
-void Manager::sendExample() {
-
 }

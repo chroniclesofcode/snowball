@@ -50,6 +50,7 @@ set(SOURCE_FILES
   src/Server.cpp
 
   user/TaskRegistry.cpp
+  user/MainFunction.cpp
 
   ${PROTO_SRCS}
 )

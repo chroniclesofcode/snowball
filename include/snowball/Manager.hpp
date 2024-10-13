@@ -19,8 +19,9 @@ public:
     ReturnCode addClient(ClientID id, std::string name);
     ReturnCode startProject();
     ReturnCode endProject();
-    void sendExample();
     void distributeTask();
+
+    void mainFunction();
 
 private:
     Server* _server;
