@@ -1,9 +1,9 @@
 #include "snowball/Utilities.hpp"
 
-class Task {
+class TaskRecord {
 public:
 
-    Task();
+    TaskRecord();
 
 private:
 

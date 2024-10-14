@@ -20,6 +20,8 @@ public:
     ReturnCode addClient(ClientID id, std::string name);
     ReturnCode removeClient(ClientID id, std::string name);
 
+
+
     ReturnCode startProject();
     ReturnCode endProject();
 
@@ -33,10 +35,11 @@ private:
 
     // Map of volunteers
     
+    std::deque<ClientID> _inactive_volunteers;
     std::unordered_set<ClientID> _active_volunteers;
-    std::unordered_set<ClientID> _inactive_volunteers;
-    std::unordered_map<ClientID, Volunteer> _volunteers;
-    std::unordered_map<SequenceID, Task> _active_tasks;
+
+    std::unordered_map<ClientID, VolunteerRecord> _volunteers;
+    std::unordered_map<SequenceID, TaskRecord> _active_tasks;
 
 
     // Queue for distributing tasks

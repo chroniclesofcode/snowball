@@ -12,7 +12,32 @@ Manager::Manager(Server *s) : _server{s} {}
 Manager::~Manager() = default;
 
 ReturnCode Manager::addClient(ClientID id, std::string name) {
+    // add to dequeue and map of volunteers
+    _inactive_volunteers.push_back(id);
+    _volunteers.emplace(id, VolunteerRecord(name));
     return ReturnCode(0);
+}
+
+ReturnCode Manager::removeClient(ClientID id, std::string name) {
+    // remove from _inactive_volunteers deque
+    auto it = std::find(_inactive_volunteers.begin(), _inactive_volunteers.end(), id);
+    if (it != _inactive_volunteers.end()) {
+        _inactive_volunteers.erase(it);
+    }
+
+    // remove from _volunteers map
+    auto volunteerIt = _volunteers.find(id);
+    if (volunteerIt != _volunteers.end()) {
+        _volunteers.erase(volunteerIt);
+    }
+
+    // remove from _active_volunteers set if present
+    if (_active_volunteers.find(id) != _active_volunteers.end()) {
+        _active_volunteers.erase(id);
+        // MUST RESEND IF IT IS IN HERE
+    }
+
+    return ReturnCode(0); // Return success
 }
 
 void Manager::processQueues() {
@@ -29,7 +54,7 @@ void Manager::processQueues() {
             }
         }
         */
-        while (!_qOut.empty()) {
+        while (!_inactive_volunteers.empty() && !_qOut.empty()) {
             compute::TaskRequest tr;
             if (_qOut.pop(tr)) {
                 if (tr.sequence_num() == END_QUEUE) {
@@ -39,7 +64,12 @@ void Manager::processQueues() {
                 // Here, do calculations to find an inactive user to send
                 // the task to. Currently, placeholder is a random person
                 // called "person".
-                _server->sendTask("person", tr);
+
+                auto volunteer_id = _inactive_volunteers.front();
+                _inactive_volunteers.pop_front();
+                auto volunteer_name = _volunteers[volunteer_id].uname;
+
+                _server->sendTask(volunteer_name, tr);
             }
         }
     }

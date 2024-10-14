@@ -5,8 +5,8 @@
 #include <string>
 #include <map>
 
-using SequenceID = int32_t;
-using ClientID = int32_t;
+using SequenceID = uint32_t;
+using ClientID = uint32_t;
 
 
 enum class CommandType : uint32_t {

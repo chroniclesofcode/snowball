@@ -1,14 +1,11 @@
 #include "snowball/Utilities.hpp"
 #include "Task.hpp"
 
-class Volunteer {
+class VolunteerRecord {
 public:
 
-    Volunteer();
-
-private:
-
+    VolunteerRecord(std::string name) : uname(std::move(name)) {}
+    VolunteerRecord() : uname("Unknown") {}
     std::string uname;
-    std::map<SequenceID, Task> tasks;
-
+private:
 };
