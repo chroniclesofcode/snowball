@@ -54,6 +54,20 @@ public:
         }
         return to_ret;
     }
+
+    void fulfilPromise(std::string task_type, int32_t seq_num, std::string pl) {
+        auto it = _promises.find(task_type);
+        if (it == _promises.end()) {
+            std::cout << "ERROR, fulfilPromise() not working for " << task_type << std::endl;
+            return;
+        }
+        auto &mp = it->second;
+        {
+            std::lock_guard<std::mutex> lck(*_pmtx[task_type]);
+            mp[seq_num].set_value(pl);
+            mp.erase(seq_num);
+        }
+    }
     
 private:
     bool _is_sq = false;

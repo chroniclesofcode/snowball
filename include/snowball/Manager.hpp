@@ -15,7 +15,7 @@ class Server;
 class Manager {
 public:
     Manager(Server* s);
-    ~Manager();
+    virtual ~Manager();
 
     ReturnCode _addClient(ClientID id, std::string name);
     ReturnCode _removeClient(ClientID id, std::string name);
@@ -23,10 +23,10 @@ public:
     ReturnCode _startProject();
     ReturnCode _endProject();
 
-private:
+    void _pushTaskOut(compute::TaskRequest tr);
+    void _pushTaskIn(compute::TaskRequest tr);
 
-    void pushTaskOut(compute::TaskRequest tr);
-    void pushTaskIn(compute::TaskRequest tr);
+private:
 
     void processQueues();
     void createAndSendTask(std::string task_type, int32_t seq_num, std::string pl); 
@@ -37,8 +37,16 @@ protected:
     // NEEDS TO IMPLEMENT
     virtual void mainFunction() = 0;
 public:
-    // FUNCTIONS THEY CAN USE
+    // FUNCTIONS TO FREELY USE
     std::future<std::string> distributeTask(std::string task_type, google::protobuf::Message &msg);
+
+    template<typename T>
+    bool DeserializeTask(std::string s, T &obj) {
+        static_assert(std::is_base_of<google::protobuf::Message, T>::value, 
+                    "T must be a subclass of google::protobuf::Message");
+        if (!obj.ParseFromString(s)) return false;
+        else return true;
+    }
 
 private:
     Server* _server;

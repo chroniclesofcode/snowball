@@ -40,11 +40,11 @@ ReturnCode Manager::_removeClient(ClientID id, std::string name) {
     return ReturnCode(0); // Return success
 }
 
-void Manager::pushTaskOut(compute::TaskRequest tr) {
+void Manager::_pushTaskOut(compute::TaskRequest tr) {
     while(!_qOut.push(tr));
 }
 
-void Manager::pushTaskIn(compute::TaskRequest tr) {
+void Manager::_pushTaskIn(compute::TaskRequest tr) {
     while(!_qIn.push(tr));
 }
 
@@ -54,14 +54,12 @@ void Manager::processQueues() {
         if (_qIn.empty() && _qOut.empty()) {
             std::this_thread::yield();
         }
-        /*
         while (!_qIn.empty()) {
             compute::TaskRequest tr;
             if (_qIn.pop(tr)) {
-
+                _registry.fulfilPromise(std::move(tr.task_type()), tr.sequence_num(), std::move(tr.payload()));
             }
         }
-        */
         while (!_inactive_volunteers.empty() && !_qOut.empty()) {
             compute::TaskRequest tr;
             if (_qOut.pop(tr)) {
@@ -111,7 +109,7 @@ void Manager::createAndSendTask(std::string task_type, int32_t seq_num, std::str
     tr.set_task_type(task_type);
     tr.set_sequence_num(seq_num);
     tr.set_payload(pl);
-    pushTaskOut(tr);
+    _pushTaskOut(tr);
 }
 
 int32_t Manager::allocateSeqNum(const std::string& task_type) {

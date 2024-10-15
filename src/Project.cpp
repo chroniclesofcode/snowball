@@ -47,4 +47,5 @@ void Project::start() {
         }
 
         if (managerStart.joinable()) managerStart.join();
+        delete manager;
     }

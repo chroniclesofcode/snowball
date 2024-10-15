@@ -68,16 +68,7 @@ void Server::onMsg(std::shared_ptr<nwk::connection<CommandType>> client, nwk::ms
             compute::TaskRequest result;
             result.ParseFromString(task);
 
-            //manager->pushTaskIn(result);
-
-            std::string pl = result.payload();
-            compute::StringList deser;
-            deser.ParseFromString(pl);
-            std::cout << "[" << usertag[clientid] << "]:";
-            for (int i = 0; i < deser.stuff_size(); i++) {
-                std::cout << "\"" << deser.stuff(i) << "\" ";
-            }
-            std::cout << std::endl;
+            _manager->_pushTaskIn(result);
             break;
         }
         case CommandType::EndProject : {
