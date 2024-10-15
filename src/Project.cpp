@@ -1,13 +1,14 @@
 #include "snowball/Project.hpp"
 #include "snowball/Server.hpp"
 #include "snowball/Manager.hpp"
+#include "MainFunction.hpp"
 
 Project::Project(uint16_t port) : _server{port} {}
 
 void Project::start() {
         _server.start();
-        Manager manager(&_server);
-        _server.setManager(&manager);
+        Manager* manager = new ProjectImpl(&_server);
+        _server.setManager(manager);
         std::cout << "Waiting for volunteers to join the project! When volunteers have joined, please type 'start' to begin the project." << std::endl;
 
         constexpr int MIN_PLAYERS = 1;
@@ -35,7 +36,7 @@ void Project::start() {
         }
 
         auto managerInit = [&]() {
-            manager.startProject();
+            manager->_startProject();
         };
 
         std::thread managerStart(managerInit);

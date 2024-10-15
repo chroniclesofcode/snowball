@@ -34,8 +34,9 @@ file(GLOB PROTO_FILES "${PROTO_DIR}/*.proto")
 protobuf_generate_cpp(PROTO_SRCS PROTO_HDRS ${PROTO_FILES})
 
 # Add subdirectories
-add_subdirectory(include)
-add_subdirectory(src)
+#add_subdirectory(include)
+#add_subdirectory(src)
+#add_subdirectory(user)
 
 # Include the generated Protobuf headers
 include_directories(${CMAKE_CURRENT_BINARY_DIR})
@@ -70,6 +71,7 @@ set(HEADER_FILES
   include/nwk/Server.hpp
 
   user/ExampleHandler.hpp
+  user/MainFunction.hpp
 
   ${PROTO_HDRS}
 )
@@ -90,6 +92,7 @@ target_link_libraries(main
 
 # Include directories for the target
 target_include_directories(main 
-  PUBLIC include
+  PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include
+  PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/user
   PUBLIC ${CMAKE_CURRENT_BINARY_DIR}
 )

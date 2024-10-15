@@ -11,14 +11,14 @@ Manager::Manager(Server *s) : _server{s} {}
 
 Manager::~Manager() = default;
 
-ReturnCode Manager::addClient(ClientID id, std::string name) {
+ReturnCode Manager::_addClient(ClientID id, std::string name) {
     // add to dequeue and map of volunteers
     _inactive_volunteers.push_back(id);
     _volunteers.emplace(id, VolunteerRecord(name));
     return ReturnCode(0);
 }
 
-ReturnCode Manager::removeClient(ClientID id, std::string name) {
+ReturnCode Manager::_removeClient(ClientID id, std::string name) {
     // remove from _inactive_volunteers deque
     auto it = std::find(_inactive_volunteers.begin(), _inactive_volunteers.end(), id);
     if (it != _inactive_volunteers.end()) {
@@ -83,7 +83,7 @@ void Manager::processQueues() {
     }
 }
 
-ReturnCode Manager::startProject() {
+ReturnCode Manager::_startProject() {
     std::thread processLoop(&Manager::processQueues, this);
 
     mainFunction();
@@ -101,25 +101,9 @@ ReturnCode Manager::startProject() {
     return ReturnCode(0);
 }
 
-ReturnCode Manager::endProject() {
+ReturnCode Manager::_endProject() {
     std::cout << "holy smokes... project ended :(" << std::endl;
     return ReturnCode(0);
-}
-
-// This function needs a rework to return a future!
-// But it should also assign it a proper sequence number
-void Manager::distributeTask(std::string task_type, google::protobuf::Message &msg) {
-    std::string pl;
-    if (!msg.SerializeToString(&pl)) {
-        std::cout << "ERROR SERIALIZING\n";
-        return;
-    }
-    int32_t seq_num = allocateSeqNum(task_type);
-    if (seq_num == 0) {
-        std::cout << "ERROR: " << task_type << " not registered. Cannot distribute task." << std::endl;
-        return;
-    }
-    createAndSendTask(std::move(task_type), seq_num, std::move(pl));
 }
 
 void Manager::createAndSendTask(std::string task_type, int32_t seq_num, std::string pl) {
@@ -133,4 +117,18 @@ void Manager::createAndSendTask(std::string task_type, int32_t seq_num, std::str
 int32_t Manager::allocateSeqNum(const std::string& task_type) {
     // We need a pool of tasks (perhaps from the registry? in map form.)
     return _registry.getSeqNumIncrement(task_type);
+}
+
+void Manager::distributeTask(std::string task_type, google::protobuf::Message &msg) {
+    std::string pl;
+    if (!msg.SerializeToString(&pl)) {
+        std::cout << "ERROR SERIALIZING\n";
+        return;
+    }
+    int32_t seq_num = allocateSeqNum(task_type);
+    if (seq_num == 0) {
+        std::cout << "ERROR: " << task_type << " not registered. Cannot distribute task." << std::endl;
+        return;
+    }
+    createAndSendTask(std::move(task_type), seq_num, std::move(pl));
 }

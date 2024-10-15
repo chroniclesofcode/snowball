@@ -39,7 +39,7 @@ void Server::onMsg(std::shared_ptr<nwk::connection<CommandType>> client, nwk::ms
             idclient[client->getId()] = client;
             usertag[client->getId()] = std::move(username);
             std::string uname = usertag[client->getId()];
-            handleCode(client, _manager->addClient(client->getId(), uname));
+            handleCode(client, _manager->_addClient(client->getId(), uname));
             break;
         }
         case CommandType::TEST : {
@@ -87,7 +87,7 @@ void Server::onMsg(std::shared_ptr<nwk::connection<CommandType>> client, nwk::ms
             data.header.id = CommandType::ServerMessage;
             data << res;
             msgBroadcast(data, nullptr);
-            handleCode(nullptr, _manager->endProject());
+            handleCode(nullptr, _manager->_endProject());
             project_end = true;
             nwk::msg<CommandType> endMsg;
             endMsg.header.id = CommandType::EndProject;
