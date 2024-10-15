@@ -20,18 +20,24 @@ public:
     ReturnCode addClient(ClientID id, std::string name);
     ReturnCode removeClient(ClientID id, std::string name);
 
-
-
     ReturnCode startProject();
     ReturnCode endProject();
 
+    void pushTaskOut(compute::TaskRequest tr);
+    void pushTaskIn(compute::TaskRequest tr);
+
+private:
+
     void processQueues();
     void distributeTask(std::string task_type, google::protobuf::Message &msg);
+    void createAndSendTask(std::string task_type, int32_t seq_num, std::string pl); 
+    int32_t allocateSeqNum(const std::string& task_type);
 
     void mainFunction();
 
 private:
     Server* _server;
+    TaskRegistry _registry = TaskRegistry(true);
 
     // Map of volunteers
     

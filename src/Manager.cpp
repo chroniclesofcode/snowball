@@ -40,6 +40,14 @@ ReturnCode Manager::removeClient(ClientID id, std::string name) {
     return ReturnCode(0); // Return success
 }
 
+void Manager::pushTaskOut(compute::TaskRequest tr) {
+    while(!_qOut.push(tr));
+}
+
+void Manager::pushTaskIn(compute::TaskRequest tr) {
+    while(!_qIn.push(tr));
+}
+
 void Manager::processQueues() {
     bool is_end = false;
     while (!is_end) {
@@ -67,9 +75,9 @@ void Manager::processQueues() {
 
                 auto volunteer_id = _inactive_volunteers.front();
                 _inactive_volunteers.pop_front();
-                auto volunteer_name = _volunteers[volunteer_id].uname;
+                //auto volunteer_name = _volunteers[volunteer_id].uname;
 
-                _server->sendTask(volunteer_name, tr);
+                _server->sendTask(volunteer_id, tr);
             }
         }
     }
@@ -106,9 +114,23 @@ void Manager::distributeTask(std::string task_type, google::protobuf::Message &m
         std::cout << "ERROR SERIALIZING\n";
         return;
     }
+    int32_t seq_num = allocateSeqNum(task_type);
+    if (seq_num == 0) {
+        std::cout << "ERROR: " << task_type << " not registered. Cannot distribute task." << std::endl;
+        return;
+    }
+    createAndSendTask(std::move(task_type), seq_num, std::move(pl));
+}
+
+void Manager::createAndSendTask(std::string task_type, int32_t seq_num, std::string pl) {
     compute::TaskRequest tr;
     tr.set_task_type(task_type);
-    tr.set_sequence_num(1);
+    tr.set_sequence_num(seq_num);
     tr.set_payload(pl);
-    while(!_qOut.push(tr));
+    pushTaskOut(tr);
+}
+
+int32_t Manager::allocateSeqNum(const std::string& task_type) {
+    // We need a pool of tasks (perhaps from the registry? in map form.)
+    return _registry.getSeqNumIncrement(task_type);
 }

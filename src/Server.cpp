@@ -1,6 +1,7 @@
 #include "snowball/Server.hpp"
 #include "snowball/Manager.hpp"
 #include "snowball/Logger.hpp"
+#include "snowball/Utilities.hpp"
 
 Server::Server(uint16_t nPort) : nwk::Server_Interface<CommandType>(nPort) {}
 
@@ -13,7 +14,7 @@ void Server::onMsg(std::shared_ptr<nwk::connection<CommandType>> client, nwk::ms
         client->send(data);
         return;
     }
-    uint32_t clientid = 0;
+    ClientID clientid = 0;
     if (client != nullptr) {
         clientid = client->getId();
     }
@@ -35,7 +36,7 @@ void Server::onMsg(std::shared_ptr<nwk::connection<CommandType>> client, nwk::ms
             std::string username;
             data >> username;
             std::cout << "[" << client->getId() << "] JOINED AS [" << username << "]" << std::endl;
-            userclient[username] = client;
+            idclient[client->getId()] = client;
             usertag[client->getId()] = std::move(username);
             std::string uname = usertag[client->getId()];
             handleCode(client, _manager->addClient(client->getId(), uname));
@@ -66,6 +67,8 @@ void Server::onMsg(std::shared_ptr<nwk::connection<CommandType>> client, nwk::ms
             data >> task;
             compute::TaskRequest result;
             result.ParseFromString(task);
+
+            //manager->pushTaskIn(result);
 
             std::string pl = result.payload();
             compute::StringList deser;
@@ -133,7 +136,7 @@ void Server::onClientValidated(std::shared_ptr<nwk::connection<CommandType>> cli
     client->send(data);
 }
 
-void Server::sendTask(std::string username, compute::TaskRequest& task) {
+void Server::sendTask(ClientID clientid, compute::TaskRequest& task) {
     std::string to_send;
     task.SerializeToString(&to_send);
 
@@ -141,12 +144,12 @@ void Server::sendTask(std::string username, compute::TaskRequest& task) {
     tmp.header.id = CommandType::RequestTask;
     tmp << to_send;
     // send user the task
-    auto it = userclient.find(username);
-    if (it != userclient.end()) {
-        LOGGER("Sending to: " + username);
+    auto it = idclient.find(clientid);
+    if (it != idclient.end()) {
+        LOGGER("Sending to: " + usertag[clientid]);
         it->second->send(tmp);
     } else {
-        LOGGER("Could not find " + username + " to send to.");
+        LOGGER("Could not find " + usertag[clientid] + " to send to.");
     }
 }
 

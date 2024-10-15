@@ -2,6 +2,7 @@
 #include <unordered_map>
 #include "nwk/Common.hpp"
 #include "nwk/Message.hpp"
+#include "snowball/Utilities.hpp"
 #include "Shared.hpp"
 #include "compute.pb.h"
 
@@ -24,7 +25,7 @@ public:
 
     virtual void onClientValidated(std::shared_ptr<nwk::connection<CommandType>> client) override;
 
-    void sendTask(std::string username, compute::TaskRequest& task);
+    void sendTask(ClientID clientid, compute::TaskRequest& task);
 
     // Functions the Project can call to perform Server operations
 
@@ -38,7 +39,7 @@ public:
 
     bool has_started = false;
     bool project_end = false;
-    std::unordered_map<uint32_t, std::string> usertag;
-    std::unordered_map<std::string, std::shared_ptr<nwk::connection<CommandType>>> userclient;
+    std::unordered_map<ClientID, std::string> usertag;
+    std::unordered_map<ClientID, std::shared_ptr<nwk::connection<CommandType>>> idclient;
     Manager* _manager;
 };
