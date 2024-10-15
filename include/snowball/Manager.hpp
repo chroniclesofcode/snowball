@@ -2,6 +2,7 @@
 #include <vector>
 #include <string>
 #include <random>
+#include <future>
 #include <unordered_set>
 #include <unordered_map>
 #include "snowball/TaskRegistry.hpp"
@@ -37,7 +38,7 @@ protected:
     virtual void mainFunction() = 0;
 public:
     // FUNCTIONS THEY CAN USE
-    void distributeTask(std::string task_type, google::protobuf::Message &msg);
+    std::future<std::string> distributeTask(std::string task_type, google::protobuf::Message &msg);
 
 private:
     Server* _server;

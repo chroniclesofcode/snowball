@@ -119,16 +119,17 @@ int32_t Manager::allocateSeqNum(const std::string& task_type) {
     return _registry.getSeqNumIncrement(task_type);
 }
 
-void Manager::distributeTask(std::string task_type, google::protobuf::Message &msg) {
+std::future<std::string> Manager::distributeTask(std::string task_type, google::protobuf::Message &msg) {
     std::string pl;
     if (!msg.SerializeToString(&pl)) {
         std::cout << "ERROR SERIALIZING\n";
-        return;
+        return std::future<std::string>();
     }
     int32_t seq_num = allocateSeqNum(task_type);
     if (seq_num == 0) {
         std::cout << "ERROR: " << task_type << " not registered. Cannot distribute task." << std::endl;
-        return;
+        return std::future<std::string>();
     }
-    createAndSendTask(std::move(task_type), seq_num, std::move(pl));
+    createAndSendTask(task_type, seq_num, std::move(pl));
+    return _registry.getFuture(std::move(task_type), seq_num);
 }
