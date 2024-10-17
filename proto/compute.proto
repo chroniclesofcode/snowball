@@ -6,7 +6,8 @@ package compute;
 message TaskRequest {
     string task_type = 1;
     int32 sequence_num = 2;
-    string payload = 3;
+    uint32 runner = 3;
+    string payload = 4;
 }
 
 // Message for a list of strings

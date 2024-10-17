@@ -3,6 +3,7 @@
 #include <string>
 #include <random>
 #include <future>
+#include <mutex>
 #include <unordered_set>
 #include <unordered_map>
 #include "snowball/TaskRegistry.hpp"
@@ -33,6 +34,8 @@ private:
     void processOutQ();
     void createAndSendTask(std::string task_type, int32_t seq_num, std::string pl); 
     int32_t allocateSeqNum(const std::string& task_type);
+    ClientID getInactiveVolunteer();
+    void setInactiveVolunteer(ClientID cid);
 
 // FUNCTIONS FOR THE PROJECT MANAGER
 protected:
@@ -55,7 +58,7 @@ private:
     TaskRegistry _registry = TaskRegistry(true);
 
     // Map of volunteers
-    
+    std::mutex _mtx_vol;
     std::deque<ClientID> _inactive_volunteers;
     std::unordered_set<ClientID> _active_volunteers;
 
@@ -71,6 +74,7 @@ private:
     // queue it will take from the queue and run distribute task on it, and add it to active tasks. distribute tasks
     // will find a person who is least active and send it to them to process.
     const int END_QUEUE = 0;
+    std::mutex _mtx_qOut;
     chroniqueue::spsc_queue<compute::TaskRequest> _qIn = chroniqueue::spsc_queue<compute::TaskRequest>(12);
     chroniqueue::spsc_queue<compute::TaskRequest> _qOut = chroniqueue::spsc_queue<compute::TaskRequest>(12);
 };

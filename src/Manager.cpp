@@ -41,6 +41,10 @@ ReturnCode Manager::_removeClient(ClientID id, std::string name) {
 }
 
 void Manager::_pushTaskOut(compute::TaskRequest tr) {
+    // Ensure SPSC -> single producer. There is a chance the main function will
+    // spawn threads which call distributetask, which will call multiple
+    // instances of _pushTaskOut. We don't want to push in at the same time
+    std::lock_guard<std::mutex> lck(_mtx_qOut);
     while(!_qOut.push(tr));
 }
 
@@ -65,6 +69,7 @@ void Manager::processInQ() {
                     break;
                 }
                 _registry.fulfilPromise(std::move(tr.task_type()), tr.sequence_num(), std::move(tr.payload()));
+                setInactiveVolunteer(tr.runner());
             }
         }
     }
@@ -85,10 +90,8 @@ void Manager::processOutQ() {
                 // the task to. Currently, placeholder is a random person
                 // called "person".
 
-                auto volunteer_id = _inactive_volunteers.front();
-                _inactive_volunteers.pop_front();
-                //auto volunteer_name = _volunteers[volunteer_id].uname;
-
+                auto volunteer_id = getInactiveVolunteer();
+                tr.set_runner(volunteer_id);
                 _server->sendTask(volunteer_id, tr);
             }
         }
@@ -119,14 +122,27 @@ void Manager::processQueues() {
                 // the task to. Currently, placeholder is a random person
                 // called "person".
 
-                auto volunteer_id = _inactive_volunteers.front();
-                _inactive_volunteers.pop_front();
-                //auto volunteer_name = _volunteers[volunteer_id].uname;
+                auto volunteer_id = getInactiveVolunteer();
+                tr.set_runner(volunteer_id);
 
                 _server->sendTask(volunteer_id, tr);
             }
         }
     }
+}
+
+ClientID Manager::getInactiveVolunteer() {
+    std::lock_guard<std::mutex> lck(_mtx_vol);
+    auto volunteer_id = _inactive_volunteers.front();
+    _inactive_volunteers.pop_front();
+    _active_volunteers.insert(volunteer_id);
+    return volunteer_id;
+}
+
+void Manager::setInactiveVolunteer(ClientID cid) {
+    std::lock_guard<std::mutex> lck(_mtx_vol);
+    _active_volunteers.erase(cid);
+    _inactive_volunteers.push_back(cid);
 }
 
 ReturnCode Manager::_startProject() {
