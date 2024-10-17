@@ -1,8 +1,9 @@
-cmake_minimum_required(VERSION 3.15)
+cmake_minimum_required(VERSION 3.20)
 project(snowball VERSION 1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
 # Compiler options
 add_compile_options(-Wall -Werror)
@@ -12,7 +13,6 @@ find_package(Boost 1.82 COMPONENTS program_options REQUIRED)
 if(NOT Boost_FOUND)
     message(FATAL_ERROR "Boost not found")
 endif()
-include_directories(${Boost_INCLUDE_DIRS})
 
 # Find Protobuf
 find_package(Protobuf REQUIRED)
@@ -32,11 +32,6 @@ file(GLOB PROTO_FILES "${PROTO_DIR}/*.proto")
 
 # Generate C++ source and header files from .proto
 protobuf_generate_cpp(PROTO_SRCS PROTO_HDRS ${PROTO_FILES})
-
-# Add subdirectories
-#add_subdirectory(include)
-#add_subdirectory(src)
-#add_subdirectory(user)
 
 # Include the generated Protobuf headers
 include_directories(${CMAKE_CURRENT_BINARY_DIR})
@@ -79,20 +74,23 @@ set(HEADER_FILES
 # Add executable
 add_executable(main 
   ${SOURCE_FILES} 
-  # ${HEADER_FILES}
 )
 
 # Link libraries
 target_link_libraries(main 
-  PRIVATE Boost::program_options 
-  PRIVATE protobuf::libprotobuf
-  absl::log_internal_message
-  absl::log_internal_check_op
+  PRIVATE 
+    Boost::program_options 
+    protobuf::libprotobuf
+    absl::log_internal_message
+    absl::log_internal_check_op
 )
 
 # Include directories for the target
 target_include_directories(main 
-  PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include
-  PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/user
-  PUBLIC ${CMAKE_CURRENT_BINARY_DIR}
+  PUBLIC 
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}/user
+    ${CMAKE_CURRENT_BINARY_DIR}
+    ${Boost_INCLUDE_DIRS}
+    ${Protobuf_INCLUDE_DIRS}
 )

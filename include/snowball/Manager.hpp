@@ -29,6 +29,8 @@ public:
 private:
 
     void processQueues();
+    void processInQ();
+    void processOutQ();
     void createAndSendTask(std::string task_type, int32_t seq_num, std::string pl); 
     int32_t allocateSeqNum(const std::string& task_type);
 

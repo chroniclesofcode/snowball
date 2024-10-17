@@ -48,6 +48,53 @@ void Manager::_pushTaskIn(compute::TaskRequest tr) {
     while(!_qIn.push(tr));
 }
 
+/*
+need to process qIn and qOut on separate threads. For now, both will sleep on
+a condition variable. Later, it will sleep on an atomic.
+*/
+
+void Manager::processInQ() {
+    bool is_end = false;
+    while (!is_end) {
+        while (!_qIn.empty()) {
+            compute::TaskRequest tr;
+            if (_qIn.pop(tr)) {
+                if (tr.sequence_num() == END_QUEUE) {
+                    // sentinel value reached, end thread
+                    is_end = true;
+                    break;
+                }
+                _registry.fulfilPromise(std::move(tr.task_type()), tr.sequence_num(), std::move(tr.payload()));
+            }
+        }
+    }
+}
+
+void Manager::processOutQ() {
+    bool is_end = false;
+    while (!is_end) {
+        while (!_inactive_volunteers.empty() && !_qOut.empty()) {
+            compute::TaskRequest tr;
+            if (_qOut.pop(tr)) {
+                if (tr.sequence_num() == END_QUEUE) {
+                    // sentinel value reached, end thread
+                    is_end = true;
+                    break;
+                }
+                // Here, do calculations to find an inactive user to send
+                // the task to. Currently, placeholder is a random person
+                // called "person".
+
+                auto volunteer_id = _inactive_volunteers.front();
+                _inactive_volunteers.pop_front();
+                //auto volunteer_name = _volunteers[volunteer_id].uname;
+
+                _server->sendTask(volunteer_id, tr);
+            }
+        }
+    }
+}
+
 void Manager::processQueues() {
     bool is_end = false;
     while (!is_end) {
@@ -64,6 +111,7 @@ void Manager::processQueues() {
             compute::TaskRequest tr;
             if (_qOut.pop(tr)) {
                 if (tr.sequence_num() == END_QUEUE) {
+                    // sentinel value reached, end thread
                     is_end = true;
                     break;
                 }
@@ -82,20 +130,23 @@ void Manager::processQueues() {
 }
 
 ReturnCode Manager::_startProject() {
-    std::thread processLoop(&Manager::processQueues, this);
+    std::thread processIn(&Manager::processInQ, this);
+    std::thread processOut(&Manager::processOutQ, this);
 
     mainFunction();
 
-    /*
     // Sentinel variable to end the thread for processLoop
     // when processLoop extracts END_QUEUE, it will break
     compute::TaskRequest senti;
     senti.set_sequence_num(END_QUEUE);
-    while (!_qOut.push(senti));
-    */
+    _pushTaskIn(senti);
+    _pushTaskOut(senti);
 
-    if (processLoop.joinable()) 
-        processLoop.join();
+    if (processIn.joinable())
+        processIn.join();
+    if(processOut.joinable())
+        processOut.join();
+
     return ReturnCode(0);
 }
 
