@@ -41,6 +41,10 @@ ReturnCode Manager::_removeClient(ClientID id, std::string name) {
 }
 
 void Manager::_pushTaskOut(compute::TaskRequest tr) {
+    // Ensure SPSC -> single producer. There is a chance the main function will
+    // spawn threads which call distributetask, which will call multiple
+    // instances of _pushTaskOut. We don't want to push in at the same time
+    std::lock_guard<std::mutex> lck(_mtx_qOut);
     while(!_qOut.push(tr));
 }
 

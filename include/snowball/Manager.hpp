@@ -74,6 +74,7 @@ private:
     // queue it will take from the queue and run distribute task on it, and add it to active tasks. distribute tasks
     // will find a person who is least active and send it to them to process.
     const int END_QUEUE = 0;
+    std::mutex _mtx_qOut;
     chroniqueue::spsc_queue<compute::TaskRequest> _qIn = chroniqueue::spsc_queue<compute::TaskRequest>(12);
     chroniqueue::spsc_queue<compute::TaskRequest> _qOut = chroniqueue::spsc_queue<compute::TaskRequest>(12);
 };
