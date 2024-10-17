@@ -19,3 +19,7 @@ message ExampleTask {
     int32 num1 = 1;
     int32 num2 = 2;
 }
+
+message VectorList {
+  repeated int32 stuff = 1;
+}

@@ -5,6 +5,15 @@
 
 #include "compute.pb.h"
 
+
+bool isPrime(int num) {
+    if (num < 2) return false;
+    for (int i = 2; i <= std::sqrt(num); ++i) {
+        if (num % i == 0) return false;
+    }
+    return true;
+}
+
 class ExampleHandler : public TaskHandler {
     std::string execute(std::string &msg) {
         std::cout << "EXECUTED!" << std::endl;
@@ -13,13 +22,14 @@ class ExampleHandler : public TaskHandler {
         compute::ExampleTask task;
         DeserializeTask(msg, task);
 
-        compute::StringList ret;
-        ret.add_stuff("yoyo whats up");
-        ret.add_stuff("farewell my friend...");
-        ret.add_stuff("no distractions");
-        ret.add_stuff("your num1 is: " + std::to_string(task.num1()));
-        ret.add_stuff("your num2 is: " + std::to_string(task.num2()));
-
+        compute::VectorList ret;
+        int start = task.num1();
+        int finish = task.num2();
+        std::cout << start << " " << finish << std::endl;
+        for (int i = start; i < finish; i++) {
+            if (isPrime(i)) ret.add_stuff(i);
+        }
+        std::cout << "task finished!" << std::endl;
         // REQUIRED: at the end
         // Need to return SerializeTask (inherited from TaskHandler)
         return SerializeTask(ret);
