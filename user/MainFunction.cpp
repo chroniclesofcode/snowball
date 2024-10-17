@@ -32,5 +32,5 @@ void ProjectImpl::mainFunction() {
             std::cout << prime_list.stuff(i) << " ";
         }
     }
-
+    std::cout << "\n\ndone!\n\n" << std::endl;
 }

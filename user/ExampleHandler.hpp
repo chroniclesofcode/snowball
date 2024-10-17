@@ -16,7 +16,7 @@ bool isPrime(int num) {
 
 class ExampleHandler : public TaskHandler {
     std::string execute(std::string &msg) {
-        std::cout << "EXECUTED!" << std::endl;
+        std::cout << "----- executing task! -----" << std::endl;
         // REQUIRED: at the beginning
         // Need to use DeserializeTask into your object (inherited from TaskHandler)
         compute::ExampleTask task;
@@ -29,7 +29,7 @@ class ExampleHandler : public TaskHandler {
         for (int i = start; i < finish; i++) {
             if (isPrime(i)) ret.add_stuff(i);
         }
-        std::cout << "task finished!" << std::endl;
+        std::cout << "----- task finished! -----" << std::endl;
         // REQUIRED: at the end
         // Need to return SerializeTask (inherited from TaskHandler)
         return SerializeTask(ret);

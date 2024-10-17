@@ -61,10 +61,12 @@ void Manager::processInQ() {
     bool is_end = false;
     while (!is_end) {
         while (!_qIn.empty()) {
+            
             compute::TaskRequest tr;
             if (_qIn.pop(tr)) {
                 if (tr.sequence_num() == END_QUEUE) {
                     // sentinel value reached, end thread
+                    
                     is_end = true;
                     break;
                 }
@@ -72,7 +74,7 @@ void Manager::processInQ() {
                 setInactiveVolunteer(tr.runner());
             }
         }
-    }
+    }std::cout << "waiting!" << std::endl;
 }
 
 void Manager::processOutQ() {
@@ -96,6 +98,7 @@ void Manager::processOutQ() {
             }
         }
     }
+    std::cout << "waiting!!!!!!" << std::endl;
 }
 
 void Manager::processQueues() {
@@ -163,6 +166,7 @@ ReturnCode Manager::_startProject() {
     if(processOut.joinable())
         processOut.join();
 
+    std::cout << "reached";
     return ReturnCode(0);
 }
 
