@@ -74,7 +74,7 @@ void Manager::processInQ() {
                 setInactiveVolunteer(tr.runner());
             }
         }
-    }std::cout << "waiting!" << std::endl;
+    }
 }
 
 void Manager::processOutQ() {
@@ -94,40 +94,6 @@ void Manager::processOutQ() {
 
                 auto volunteer_id = getInactiveVolunteer();
                 tr.set_runner(volunteer_id);
-                _server->sendTask(volunteer_id, tr);
-            }
-        }
-    }
-    std::cout << "waiting!!!!!!" << std::endl;
-}
-
-void Manager::processQueues() {
-    bool is_end = false;
-    while (!is_end) {
-        if (_qIn.empty() && _qOut.empty()) {
-            std::this_thread::yield();
-        }
-        while (!_qIn.empty()) {
-            compute::TaskRequest tr;
-            if (_qIn.pop(tr)) {
-                _registry.fulfilPromise(std::move(tr.task_type()), tr.sequence_num(), std::move(tr.payload()));
-            }
-        }
-        while (!_inactive_volunteers.empty() && !_qOut.empty()) {
-            compute::TaskRequest tr;
-            if (_qOut.pop(tr)) {
-                if (tr.sequence_num() == END_QUEUE) {
-                    // sentinel value reached, end thread
-                    is_end = true;
-                    break;
-                }
-                // Here, do calculations to find an inactive user to send
-                // the task to. Currently, placeholder is a random person
-                // called "person".
-
-                auto volunteer_id = getInactiveVolunteer();
-                tr.set_runner(volunteer_id);
-
                 _server->sendTask(volunteer_id, tr);
             }
         }
@@ -163,15 +129,15 @@ ReturnCode Manager::_startProject() {
 
     if (processIn.joinable())
         processIn.join();
-    if(processOut.joinable())
+    if (processOut.joinable())
         processOut.join();
-
-    std::cout << "reached";
+    
+    _server->sendEndProjectMsg();
     return ReturnCode(0);
 }
 
 ReturnCode Manager::_endProject() {
-    std::cout << "holy smokes... project ended :(" << std::endl;
+    LOGGER("Ending project");
     return ReturnCode(0);
 }
 

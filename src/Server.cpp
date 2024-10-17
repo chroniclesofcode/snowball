@@ -157,6 +157,10 @@ void Server::sendStartMessage() {
 void Server::sendEndProjectMsg() {
     nwk::owned_msg<CommandType> data;
     data.message.header.id = CommandType::EndProject;
+    // Theoretically there could be a race condition here, but I am hoping
+    // no messages are being sent to us when the project has already
+    // terminated (but will need to be accounted for due to possible malicious
+    // actors).
     m_qIn.push(data);
 }
 
