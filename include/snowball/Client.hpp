@@ -53,7 +53,7 @@ private:
         req.ParseFromString(encoded_task);
 
         std::string pl = req.payload();
-        std::string encoded_result = _registry.getHandler(req.task_type())->execute(pl);
+        std::string encoded_result = registry_.getHandler(req.task_type())->execute(pl);
         
         req.set_payload(encoded_result);
         std::string encoded_request;
@@ -156,5 +156,5 @@ private:
         }
     }
 private:
-    TaskRegistry _registry;
+    TaskRegistry registry_;
 };

@@ -70,7 +70,7 @@ void Manager::processInQ() {
                     is_end = true;
                     break;
                 }
-                _registry.fulfilPromise(std::move(tr.task_type()), tr.sequence_num(), std::move(tr.payload()));
+                registry_.fulfilPromise(std::move(tr.task_type()), tr.sequence_num(), std::move(tr.payload()));
                 setInactiveVolunteer(tr.runner());
             }
         }
@@ -151,7 +151,7 @@ void Manager::createAndSendTask(std::string task_type, int32_t seq_num, std::str
 
 int32_t Manager::allocateSeqNum(const std::string& task_type) {
     // We need a pool of tasks (perhaps from the registry? in map form.)
-    return _registry.getSeqNumIncrement(task_type);
+    return registry_.getSeqNumIncrement(task_type);
 }
 
 std::future<std::string> Manager::distributeTask(std::string task_type, google::protobuf::Message &msg) {
@@ -166,5 +166,5 @@ std::future<std::string> Manager::distributeTask(std::string task_type, google::
         return std::future<std::string>();
     }
     createAndSendTask(task_type, seq_num, std::move(pl));
-    return _registry.getFuture(std::move(task_type), seq_num);
+    return registry_.getFuture(std::move(task_type), seq_num);
 }

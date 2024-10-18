@@ -54,7 +54,7 @@ public:
 
 private:
     Server* _server;
-    TaskRegistry _registry = TaskRegistry(true);
+    TaskRegistry registry_ = TaskRegistry(true);
 
     // Map of volunteers
     std::mutex mtx_vol_;
@@ -62,7 +62,7 @@ private:
     std::unordered_set<ClientID> active_volunteers_;
 
     std::unordered_map<ClientID, VolunteerRecord> volunteers_;
-    std::unordered_map<SequenceID, TaskRecord> _active_tasks;
+    std::unordered_map<SequenceID, TaskRecord> active_tasks_;
 
 
     // Queue for distributing tasks
