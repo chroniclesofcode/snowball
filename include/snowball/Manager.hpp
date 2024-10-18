@@ -58,10 +58,10 @@ private:
 
     // Map of volunteers
     std::mutex mtx_vol_;
-    std::deque<ClientID> _inactive_volunteers;
-    std::unordered_set<ClientID> _active_volunteers;
+    std::deque<ClientID> inactive_volunteers_;
+    std::unordered_set<ClientID> active_volunteers_;
 
-    std::unordered_map<ClientID, VolunteerRecord> _volunteers;
+    std::unordered_map<ClientID, VolunteerRecord> volunteers_;
     std::unordered_map<SequenceID, TaskRecord> _active_tasks;
 
 

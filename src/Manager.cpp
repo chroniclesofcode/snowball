@@ -13,27 +13,27 @@ Manager::~Manager() = default;
 
 ReturnCode Manager::_addClient(ClientID id, std::string name) {
     // add to dequeue and map of volunteers
-    _inactive_volunteers.push_back(id);
-    _volunteers.emplace(id, VolunteerRecord(name));
+    inactive_volunteers_.push_back(id);
+    volunteers_.emplace(id, VolunteerRecord(name));
     return ReturnCode(0);
 }
 
 ReturnCode Manager::_removeClient(ClientID id, std::string name) {
-    // remove from _inactive_volunteers deque
-    auto it = std::find(_inactive_volunteers.begin(), _inactive_volunteers.end(), id);
-    if (it != _inactive_volunteers.end()) {
-        _inactive_volunteers.erase(it);
+    // remove from inactive_volunteers_ deque
+    auto it = std::find(inactive_volunteers_.begin(), inactive_volunteers_.end(), id);
+    if (it != inactive_volunteers_.end()) {
+        inactive_volunteers_.erase(it);
     }
 
-    // remove from _volunteers map
-    auto volunteerIt = _volunteers.find(id);
-    if (volunteerIt != _volunteers.end()) {
-        _volunteers.erase(volunteerIt);
+    // remove from volunteers_ map
+    auto volunteerIt = volunteers_.find(id);
+    if (volunteerIt != volunteers_.end()) {
+        volunteers_.erase(volunteerIt);
     }
 
-    // remove from _active_volunteers set if present
-    if (_active_volunteers.find(id) != _active_volunteers.end()) {
-        _active_volunteers.erase(id);
+    // remove from active_volunteers_ set if present
+    if (active_volunteers_.find(id) != active_volunteers_.end()) {
+        active_volunteers_.erase(id);
         // MUST RESEND IF IT IS IN HERE
     }
 
@@ -80,7 +80,7 @@ void Manager::processInQ() {
 void Manager::processOutQ() {
     bool is_end = false;
     while (!is_end) {
-        while (!_inactive_volunteers.empty() && !_qOut.empty()) {
+        while (!inactive_volunteers_.empty() && !_qOut.empty()) {
             compute::TaskRequest tr;
             if (_qOut.pop(tr)) {
                 if (tr.sequence_num() == END_QUEUE) {
@@ -102,16 +102,16 @@ void Manager::processOutQ() {
 
 ClientID Manager::getInactiveVolunteer() {
     std::lock_guard<std::mutex> lck(mtx_vol_);
-    auto volunteer_id = _inactive_volunteers.front();
-    _inactive_volunteers.pop_front();
-    _active_volunteers.insert(volunteer_id);
+    auto volunteer_id = inactive_volunteers_.front();
+    inactive_volunteers_.pop_front();
+    active_volunteers_.insert(volunteer_id);
     return volunteer_id;
 }
 
 void Manager::setInactiveVolunteer(ClientID cid) {
     std::lock_guard<std::mutex> lck(mtx_vol_);
-    _active_volunteers.erase(cid);
-    _inactive_volunteers.push_back(cid);
+    active_volunteers_.erase(cid);
+    inactive_volunteers_.push_back(cid);
 }
 
 ReturnCode Manager::_startProject() {
