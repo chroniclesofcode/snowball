@@ -6,6 +6,7 @@
 #include "snowball/Utilities.hpp"
 #include "snowball/Server.hpp"
 #include "snowball/Logger.hpp"
+#include "snowball/LoopSleeper.hpp"
 
 Manager::Manager(Server *s) : server_{s} {}
 
@@ -58,15 +59,18 @@ a condition variable. Later, it will sleep on an atomic.
 */
 
 void Manager::processInQ() {
+    LoopSleeper ls;
     bool is_end = false;
+    bool work_done = true;
     while (!is_end) {
+        ls.check_and_sleep(work_done);
+        work_done = false;
         while (!_qIn.empty()) {
-            
+            work_done = true;
             compute::TaskRequest tr;
             if (_qIn.pop(tr)) {
                 if (tr.sequence_num() == END_QUEUE) {
                     // sentinel value reached, end thread
-                    
                     is_end = true;
                     break;
                 }
@@ -78,9 +82,14 @@ void Manager::processInQ() {
 }
 
 void Manager::processOutQ() {
+    LoopSleeper ls;
     bool is_end = false;
+    bool work_done = true;
     while (!is_end) {
+        ls.check_and_sleep(work_done);
+        work_done = false;
         while (!inactive_volunteers_.empty() && !_qOut.empty()) {
+            work_done = true;
             compute::TaskRequest tr;
             if (_qOut.pop(tr)) {
                 if (tr.sequence_num() == END_QUEUE) {
@@ -91,7 +100,6 @@ void Manager::processOutQ() {
                 // Here, do calculations to find an inactive user to send
                 // the task to. Currently, placeholder is a random person
                 // called "person".
-
                 auto volunteer_id = getInactiveVolunteer();
                 tr.set_runner(volunteer_id);
                 server_->sendTask(volunteer_id, tr);

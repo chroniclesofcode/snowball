@@ -1,11 +1,14 @@
-class LoopSleeperl {
+#include <chrono>
+
+class LoopSleeper {
 public:
     LoopSleeper(std::chrono::microseconds initial_sleep = std::chrono::microseconds(50),
-                           std::chrono::microseconds max_sleep = std::chrono::milliseconds(500))
+                std::chrono::microseconds max_sleep = std::chrono::milliseconds(200), unsigned int looplim = 1000)
         : initial_sleep_(initial_sleep),
           max_sleep_(max_sleep),
           current_sleep_(initial_sleep),
-          idle_count_(0)
+          idle_count_(0),
+          looplim_(looplim)
     {}
 
     void check_and_sleep(bool work_done) {
@@ -14,7 +17,10 @@ public:
             current_sleep_ = initial_sleep_;
             idle_count_ = 0;
         } else {
-            idle_count_++;
+            if (idle_count_ < looplim_) {
+                idle_count_++;
+                return;
+            }
             // Exponentially increase sleep duration
             if (current_sleep_ < max_sleep_) {
                 current_sleep_ = std::min(current_sleep_ * 2, max_sleep_);
@@ -28,4 +34,5 @@ private:
     std::chrono::microseconds max_sleep_;
     std::chrono::microseconds current_sleep_;
     unsigned int idle_count_;
+    unsigned int looplim_;
 };
