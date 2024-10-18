@@ -20,9 +20,11 @@ void ProjectImpl::mainFunction() {
 
     user::ExampleTask example;
     std::vector<std::future<std::string>> futs;
-    for (int i = 0; i < 100; i += 10) {
+    int max_primes = 100000;
+    int increment = 100;
+    for (int i = 0; i < max_primes; i += increment) {
         example.set_num1(i);
-        example.set_num2(i + 10);
+        example.set_num2(i + increment);
         futs.push_back(distributeTask("test", example));
     }
 

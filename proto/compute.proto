@@ -7,5 +7,5 @@ message TaskRequest {
     string task_type = 1;
     int32 sequence_num = 2;
     uint32 runner = 3;
-    string payload = 4;
+    bytes payload = 4;
 }
