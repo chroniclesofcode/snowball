@@ -57,7 +57,7 @@ private:
     TaskRegistry _registry = TaskRegistry(true);
 
     // Map of volunteers
-    std::mutex _mtx_vol;
+    std::mutex mtx_vol_;
     std::deque<ClientID> _inactive_volunteers;
     std::unordered_set<ClientID> _active_volunteers;
 
@@ -73,7 +73,7 @@ private:
     // queue it will take from the queue and run distribute task on it, and add it to active tasks. distribute tasks
     // will find a person who is least active and send it to them to process.
     const int END_QUEUE = 0;
-    std::mutex _mtx_qOut;
+    std::mutex mtx_qOut_;
     chroniqueue::spsc_queue<compute::TaskRequest> _qIn = chroniqueue::spsc_queue<compute::TaskRequest>(12);
     chroniqueue::spsc_queue<compute::TaskRequest> _qOut = chroniqueue::spsc_queue<compute::TaskRequest>(12);
 };

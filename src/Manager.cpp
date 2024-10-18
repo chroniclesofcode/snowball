@@ -44,7 +44,7 @@ void Manager::_pushTaskOut(compute::TaskRequest tr) {
     // Ensure SPSC -> single producer. There is a chance the main function will
     // spawn threads which call distributetask, which will call multiple
     // instances of _pushTaskOut. We don't want to push in at the same time
-    std::lock_guard<std::mutex> lck(_mtx_qOut);
+    std::lock_guard<std::mutex> lck(mtx_qOut_);
     while(!_qOut.push(tr));
 }
 
@@ -101,7 +101,7 @@ void Manager::processOutQ() {
 }
 
 ClientID Manager::getInactiveVolunteer() {
-    std::lock_guard<std::mutex> lck(_mtx_vol);
+    std::lock_guard<std::mutex> lck(mtx_vol_);
     auto volunteer_id = _inactive_volunteers.front();
     _inactive_volunteers.pop_front();
     _active_volunteers.insert(volunteer_id);
@@ -109,7 +109,7 @@ ClientID Manager::getInactiveVolunteer() {
 }
 
 void Manager::setInactiveVolunteer(ClientID cid) {
-    std::lock_guard<std::mutex> lck(_mtx_vol);
+    std::lock_guard<std::mutex> lck(mtx_vol_);
     _active_volunteers.erase(cid);
     _inactive_volunteers.push_back(cid);
 }
