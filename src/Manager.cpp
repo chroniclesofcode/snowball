@@ -7,7 +7,7 @@
 #include "snowball/Server.hpp"
 #include "snowball/Logger.hpp"
 
-Manager::Manager(Server *s) : _server{s} {}
+Manager::Manager(Server *s) : server_{s} {}
 
 Manager::~Manager() = default;
 
@@ -94,7 +94,7 @@ void Manager::processOutQ() {
 
                 auto volunteer_id = getInactiveVolunteer();
                 tr.set_runner(volunteer_id);
-                _server->sendTask(volunteer_id, tr);
+                server_->sendTask(volunteer_id, tr);
             }
         }
     }
@@ -132,7 +132,7 @@ ReturnCode Manager::_startProject() {
     if (processOut.joinable())
         processOut.join();
     
-    _server->sendEndProjectMsg();
+    server_->sendEndProjectMsg();
     return ReturnCode(0);
 }
 

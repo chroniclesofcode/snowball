@@ -53,7 +53,7 @@ public:
     }
 
 private:
-    Server* _server;
+    Server* server_;
     TaskRegistry registry_ = TaskRegistry(true);
 
     // Map of volunteers

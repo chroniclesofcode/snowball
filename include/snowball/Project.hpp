@@ -10,5 +10,5 @@ public:
 
     void start();
 private:
-    Server _server;
+    Server server_;
 };
