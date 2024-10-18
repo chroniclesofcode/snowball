@@ -3,8 +3,7 @@
 #include <string>
 #include "snowball/TaskHandler.hpp"
 
-#include "compute.pb.h"
-
+#include "user.pb.h"
 
 bool isPrime(int num) {
     if (num < 2) return false;
@@ -19,10 +18,10 @@ class ExampleHandler : public TaskHandler {
         std::cout << "----- executing task! -----" << std::endl;
         // REQUIRED: at the beginning
         // Need to use DeserializeTask into your object (inherited from TaskHandler)
-        compute::ExampleTask task;
+        user::ExampleTask task;
         DeserializeTask(msg, task);
 
-        compute::VectorList ret;
+        user::VectorList ret;
         int start = task.num1();
         int finish = task.num2();
         std::cout << start << " " << finish << std::endl;

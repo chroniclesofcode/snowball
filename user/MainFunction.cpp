@@ -1,4 +1,5 @@
 #include "MainFunction.hpp"
+#include "user.pb.h"
 
 void ProjectImpl::mainFunction() {
     std::cout << "main function executed" << std::endl;
@@ -17,7 +18,7 @@ void ProjectImpl::mainFunction() {
     // std::cout << std::endl;
 
 
-    compute::ExampleTask example;
+    user::ExampleTask example;
     std::vector<std::future<std::string>> futs;
     for (int i = 0; i < 100; i += 10) {
         example.set_num1(i);
@@ -26,7 +27,7 @@ void ProjectImpl::mainFunction() {
     }
 
     for (auto& f : futs) {
-        compute::VectorList prime_list;
+        user::VectorList prime_list;
         DeserializeTask(f.get(), prime_list);
         for (int i = 0; i < prime_list.stuff_size(); i++) {
             std::cout << prime_list.stuff(i) << " ";

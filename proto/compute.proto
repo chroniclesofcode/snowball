@@ -9,17 +9,3 @@ message TaskRequest {
     uint32 runner = 3;
     string payload = 4;
 }
-
-// Message for a list of strings
-message StringList {
-  repeated string stuff = 1;
-}
-
-message ExampleTask {
-    int32 num1 = 1;
-    int32 num2 = 2;
-}
-
-message VectorList {
-  repeated int32 stuff = 1;
-}
