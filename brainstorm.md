@@ -1,29 +1,13 @@
 BRAINSTORM
 
 To-do:
-- split manager off into a different thread that can communicate with main thread
-- it will be via sending messages into the server's queue, the server will be responsible
-for distributing these to clients
-- manager will need to run it's main() function which does all the combining, and request
-sending off
 - use CRTP for manager, since they will need to implement, but no polymorphic capabilities required
 - manager will also need to maintain a list of all new connections! the server will need to tell
   the manager as you go via some communication process. The manager will then decide who to
   ship each task off to.
-- server will need to keep track of number of tasks each client has, and distribute tasks
-according to their priority
-- create some wrapper functions that will return a promise/future back to the user and
-ship their request off to a volunteer
-- create sequence numbers. The task registry will need to keep track of the sequence
-numbers of each task, as well as when tasks come back, the futures will also need to
-get updated correctly as well
-
-TO IMPLEMENT:
-- distribute task needs rework into returning a future and adding it to a datastructure
-- processTasks also needs to implement completed tasks/matching them up and fulfilling a future
-- processTasks (queue pulling/pushing in manager) needs to assign tasks to active/inactive users
-via username or whatever.
-- if a username already exists, reject it
+- implement features requiring templates/concepts, template the classes so perhaps don't need to return a string
+for the user to parse themselves? since I can see why that would be annoying.
+- e.g. generic task scheduling system
 
 Google protobuf -> user creates tasks in protobuf -> we will package it into a taskrequest type of
 structure, which will contain the binary of the class as well and sequence number.
