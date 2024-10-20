@@ -2,7 +2,8 @@
 #include "snowball/Project.hpp"
 #include "snowball/Client.hpp"
 
-// #define SERVER "192.168.86.81" // If you are host, put local IP
+// #define DEFAULT_IP "127.0.0.1" // localhost
+#define DEFAULT_IP "192.168.86.90" // If you are host, put local IP
 #define PORTNUM 60000
 
 // Init server by creating project object
@@ -16,7 +17,7 @@ void InitClient() {
     std::cout << "Please enter a username: " << std::endl;
     std::string username;
     std::cin >> username;
-    std::string SERVER = "127.0.0.1";
+    std::string SERVER = DEFAULT_IP;
     std::cout << "Please enter a server IP: " << std::endl;
     //std::cin >> SERVER;
     Client c;
