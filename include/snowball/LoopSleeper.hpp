@@ -3,7 +3,7 @@
 class LoopSleeper {
 public:
     LoopSleeper(std::chrono::microseconds initial_sleep = std::chrono::microseconds(50),
-                std::chrono::microseconds max_sleep = std::chrono::milliseconds(200), unsigned int looplim = 1000)
+                std::chrono::microseconds max_sleep = std::chrono::milliseconds(200), unsigned int looplim = 10000)
         : initial_sleep_(initial_sleep),
           max_sleep_(max_sleep),
           current_sleep_(initial_sleep),
