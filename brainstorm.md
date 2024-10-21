@@ -8,6 +8,15 @@ To-do:
 - implement features requiring templates/concepts, template the classes so perhaps don't need to return a string
 for the user to parse themselves? since I can see why that would be annoying.
 - e.g. generic task scheduling system
+- Make CMake just detect files in the user section and compile them, no need for user intervention.
+- Create a template to create their tasks and their main functions
+
+Need to brainstorm a task I can create using this project.
+- Cryptographic breaking
+- Mathematical sequences (conjectures) or things like matrix multiplication
+- Options pricing using Monte-Carlo
+- Ray-tracing
+- DNA/Protein modelling
 
 Google protobuf -> user creates tasks in protobuf -> we will package it into a taskrequest type of
 structure, which will contain the binary of the class as well and sequence number.
