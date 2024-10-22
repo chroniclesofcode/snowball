@@ -36,6 +36,16 @@ protobuf_generate_cpp(PROTO_SRCS PROTO_HDRS ${PROTO_FILES})
 # Include the generated Protobuf headers
 include_directories(${CMAKE_CURRENT_BINARY_DIR})
 
+# Automatically collect all .cpp files in the ./user directory
+file(GLOB USER_CPP_FILES "${CMAKE_CURRENT_SOURCE_DIR}/user/*.cpp")
+
+# Automatically collect all .hpp files in the ./user directory
+file(GLOB USER_HPP_FILES "${CMAKE_CURRENT_SOURCE_DIR}/user/*.hpp")
+
+file(GLOB_RECURSE USER_CPP_FILES_REC "${CMAKE_CURRENT_SOURCE_DIR}/user/**/*.cpp")
+file(GLOB_RECURSE USER_HPP_FILES_REC "${CMAKE_CURRENT_SOURCE_DIR}/user/**/*.hpp")
+
+
 # Define source and header files
 set(SOURCE_FILES 
   src/main.cpp 
@@ -45,9 +55,8 @@ set(SOURCE_FILES
   src/Project.cpp 
   src/Server.cpp
 
-  user/TaskRegistry.cpp
-  user/MainFunction.cpp
-
+  ${USER_CPP_FILES}          # Automatically added .cpp files
+  ${USER_CPP_FILES_REC}          # Automatically added .cpp files
   ${PROTO_SRCS}
 )
 
@@ -65,9 +74,8 @@ set(HEADER_FILES
   include/nwk/Message.hpp
   include/nwk/Server.hpp
 
-  user/ExampleHandler.hpp
-  user/MainFunction.hpp
-
+  ${USER_HPP_FILES}          # Automatically added .hpp files
+  ${USER_HPP_FILES_REC}          # Automatically added .hpp files
   ${PROTO_HDRS}
 )
 
