@@ -1,15 +1,15 @@
 BRAINSTORM
 
 To-do:
-- use CRTP for manager, since they will need to implement, but no polymorphic capabilities required
-- manager will also need to maintain a list of all new connections! the server will need to tell
-  the manager as you go via some communication process. The manager will then decide who to
-  ship each task off to.
+- use CRTP for manager, since they will need to implement, but no polymorphic capabilities required (will need effort)
+- Make sure users can join midway and start contributing immediately.
 - implement features requiring templates/concepts, template the classes so perhaps don't need to return a string
 for the user to parse themselves? since I can see why that would be annoying.
 - e.g. generic task scheduling system
-- Make CMake just detect files in the user section and compile them, no need for user intervention.
-- Create a template to create their tasks and their main functions
+- implement a more complex scheduling algorithm
+
+Maybe:
+- create a DB to store the contributions of all users (not sure if bothered, since will need authentication, etc)
 
 Need to brainstorm a task I can create using this project.
 - Cryptographic breaking
