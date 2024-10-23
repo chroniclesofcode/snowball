@@ -56,7 +56,7 @@ set(SOURCE_FILES
   src/Server.cpp
 
   ${USER_CPP_FILES}          # Automatically added .cpp files
-  ${USER_CPP_FILES_REC}          # Automatically added .cpp files
+  ${USER_CPP_FILES_REC}      # Automatically added .cpp files
   ${PROTO_SRCS}
 )
 
@@ -75,7 +75,7 @@ set(HEADER_FILES
   include/nwk/Server.hpp
 
   ${USER_HPP_FILES}          # Automatically added .hpp files
-  ${USER_HPP_FILES_REC}          # Automatically added .hpp files
+  ${USER_HPP_FILES_REC}      # Automatically added .hpp files
   ${PROTO_HDRS}
 )
 
