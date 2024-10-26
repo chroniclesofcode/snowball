@@ -1,6 +1,7 @@
 BRAINSTORM
 
 To-do:
+- research and fix the templates!!!!! for the taskHandlers.
 - use CRTP for manager, since they will need to implement, but no polymorphic capabilities required (will need effort)
 - Make sure users can join midway and start contributing immediately.
 - implement features requiring templates/concepts, template the classes so perhaps don't need to return a string
