@@ -9,19 +9,18 @@
 // the files under "/projects/default_primes".
 void ProjectImpl::mainFunction() {
     user::ExampleTask example;
-    std::vector<std::future<std::string>> futs;
+    std::vector<std::future<user::VectorList>> futs;
     for (int i = 0; i < 5; i ++) {
-        // distributeTask will return a future.
-        // Takes "string", which is a task you have registered in TaskRegistry.cpp
-        // and a protobuf message, which is your input to the "test" function
+        // distributeTask will return a future. The future NEEDS to match what
+        // your task will be returning
         std::cout << "Distributing test " << i << std::endl;
-        futs.push_back(distributeTask("test", example));
+        futs.push_back(DistributeTask<user::ExampleTask, user::VectorList>("test", example));
     }
 
     for (auto& f : futs) {
         // the future will return a string, which you will deserialize into your
         // return value using our provided function DeserializeTask.
-        user::VectorList example_ret;
-        DeserializeTask(f.get(), example_ret);
+        user::VectorList example_ret = f.get();
+        std::cout << "Received future!" << std::endl;
     }
 }

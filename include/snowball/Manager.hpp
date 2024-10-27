@@ -42,7 +42,30 @@ protected:
     virtual void mainFunction() = 0;
 public:
     // FUNCTIONS TO FREELY USE
-    std::future<std::string> distributeTask(std::string task_type, google::protobuf::Message &msg);
+    template<typename RequestT, typename ResponseT>
+    std::future<ResponseT> DistributeTask(std::string task_type, const RequestT &msg) {
+        std::string pl;
+        if (!msg.SerializeToString(&pl)) {
+            throw std::runtime_error("Error serializing " + task_type);
+        }
+        int32_t seq_num = allocateSeqNum(task_type);
+        if (seq_num == 0) {
+            throw std::runtime_error("ERROR: " + task_type + " not registered. Cannot distribute task.");
+        }
+        // registry_.getFuture creates and stores a promise, returns the future associated
+        std::future<std::string> fut_str = registry_.getFuture(task_type, seq_num);
+        createAndSendTask(task_type, seq_num, std::move(pl));
+        
+        // Returns a future that processes a future lol
+        return std::async(std::launch::async | std::launch::deferred, [fut = std::move(fut_str)]() mutable -> ResponseT {
+            std::string serialized_resp = fut.get();
+            ResponseT response;
+            if (!response.ParseFromString(serialized_resp)) {
+                throw std::runtime_error("Failed to parse response message.");
+            }
+            return response;
+        });
+    }
 
     template<typename T>
     bool DeserializeTask(std::string s, T &obj) {

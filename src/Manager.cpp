@@ -161,18 +161,3 @@ int32_t Manager::allocateSeqNum(const std::string& task_type) {
     // We need a pool of tasks (perhaps from the registry? in map form.)
     return registry_.getSeqNumIncrement(task_type);
 }
-
-std::future<std::string> Manager::distributeTask(std::string task_type, google::protobuf::Message &msg) {
-    std::string pl;
-    if (!msg.SerializeToString(&pl)) {
-        std::cout << "ERROR SERIALIZING\n";
-        return std::future<std::string>();
-    }
-    int32_t seq_num = allocateSeqNum(task_type);
-    if (seq_num == 0) {
-        std::cout << "ERROR: " << task_type << " not registered. Cannot distribute task." << std::endl;
-        return std::future<std::string>();
-    }
-    createAndSendTask(task_type, seq_num, std::move(pl));
-    return registry_.getFuture(std::move(task_type), seq_num);
-}
