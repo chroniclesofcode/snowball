@@ -68,6 +68,7 @@ set(HEADER_FILES
   include/snowball/Shared.hpp 
   include/snowball/Utilities.hpp
   include/snowball/TaskHandler.hpp
+  include/snowball/TaskHandlerT.hpp
   include/nwk/Client.hpp 
   include/nwk/Common.hpp 
   include/nwk/Connection.hpp 
