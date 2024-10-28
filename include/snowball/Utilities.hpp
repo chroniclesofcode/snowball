@@ -16,7 +16,6 @@ enum class CommandType : uint32_t {
     MessageAll,
     ServerMessage,
     HelloMessage,
-    TEST,
     RequestTask,
     CompletedTask,
     Username,

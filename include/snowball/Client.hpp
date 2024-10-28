@@ -29,6 +29,10 @@ private:
     // Receives messages from the server and displays the appropriate output
     void inline getClientMessages();
 
+    // Static signal handler
+    static void sigint_handler(int signal_num);
+
 private:
+    static Client* current_instance_;
     TaskRegistry registry_;
 };

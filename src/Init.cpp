@@ -26,5 +26,6 @@ void InitClient() {
         std::cout << "Failed to connect... Ending program." << std::endl;
         exit(1);
     }
+    // Starts the server
     c.start(username);
 }

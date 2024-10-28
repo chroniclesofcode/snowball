@@ -1,12 +1,9 @@
 BRAINSTORM
 
 To-do:
-- research and fix the templates!!!!! for the taskHandlers.
+- fix when one user quits out, the rest all get disconnected
 - use CRTP for manager, since they will need to implement, but no polymorphic capabilities required (will need effort)
 - Make sure users can join midway and start contributing immediately.
-- implement features requiring templates/concepts, template the classes so perhaps don't need to return a string
-for the user to parse themselves? since I can see why that would be annoying.
-- e.g. generic task scheduling system
 - implement a more complex scheduling algorithm
 
 Maybe:
@@ -32,8 +29,6 @@ for them.
 
 TO CONTEMPLATE:
 
-how do sequences happen? you will send out a task to someone which is encapsulated in a promise. your main thread will just loop, waiting for
-receptions. when the task returns back, it will loop through a vector of promises and fulfil them! so the user can write code
 using futures for the data. that probaaably works best- but will need to investigate pros and cons.
 late-game, each incoming connection should probably communicate their strength of processing so that we can
 arrange tasks accordingly.

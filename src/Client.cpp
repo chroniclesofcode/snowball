@@ -1,8 +1,25 @@
 #include "snowball/Shared.hpp"
 #include "snowball/Client.hpp"
 #include "compute.pb.h"
+#include <csignal>
+#include <cstdlib>
+
+Client* Client::current_instance_ = nullptr;
+
+void Client::sigint_handler(int signal_num) {
+    if (signal_num == SIGINT) {
+        std::cout << "\nSIGINT received. Shutting down gracefully...\n";
+        if (current_instance_) {
+            current_instance_->disconnect();
+        }
+        std::exit(EXIT_SUCCESS);
+    }
+}
 
 void Client::start(std::string inp_user) {
+    current_instance_ = this;
+    std::signal(SIGINT, Client::sigint_handler);
+    
     username = inp_user;
     bool qflag = false;
     while (!qflag) {
@@ -32,12 +49,6 @@ void Client::pingServer() {
 void Client::broadcastHello() {
     nwk::msg<CommandType> data;
     data.header.id = CommandType::HelloMessage;
-    send(data);
-}
-
-void Client::testSend() {
-    nwk::msg<CommandType> data;
-    data.header.id = CommandType::TEST;
     send(data);
 }
 
@@ -82,8 +93,6 @@ void Client::parseClientCommand(std::string command) {
         broadcastHello();
     } else if (split[0] == "help") {
         std::cout << "Possible commands: ping, hello, help. For more details, please consult README.md" << std::endl;
-    } else if (split[0] == "test") {
-        testSend();
     } else {
         std::cout << "Command not found. Please enter a valid command or type 'help' for all possible commands." << std::endl;
     }

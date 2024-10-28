@@ -42,9 +42,6 @@ void Server::onMsg(std::shared_ptr<nwk::connection<CommandType>> client, nwk::ms
             handleCode(client, _manager->_addClient(client->getId(), uname));
             break;
         }
-        case CommandType::TEST : {
-            break;
-        }
         case CommandType::CompletedTask : {
             std::string task;
             data >> task;
