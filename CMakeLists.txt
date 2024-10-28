@@ -54,6 +54,7 @@ set(SOURCE_FILES
   src/Utilities.cpp
   src/Project.cpp 
   src/Server.cpp
+  src/Client.cpp
 
   ${USER_CPP_FILES}          # Automatically added .cpp files
   ${USER_CPP_FILES_REC}      # Automatically added .cpp files

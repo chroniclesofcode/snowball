@@ -1,5 +1,6 @@
 #pragma once
 #include "nwk/Common.hpp"
+#include <unordered_map>
 #include <mutex>
 
 namespace nwk {

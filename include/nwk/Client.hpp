@@ -1,3 +1,4 @@
+#pragma once
 #include "nwk/Common.hpp"
 #include "chroniqueue/mutex_queue.hpp"
 

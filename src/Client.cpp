@@ -1,0 +1,150 @@
+#include "snowball/Shared.hpp"
+#include "snowball/Client.hpp"
+#include "compute.pb.h"
+
+void Client::start(std::string inp_user) {
+    username = inp_user;
+    bool qflag = false;
+    while (!qflag) {
+        std::string command;
+        if (kbhit()) {
+            std::getline(std::cin, command);
+            std::transform(command.begin(), command.end(), command.begin(), ::tolower);
+            parseClientCommand(std::move(command));
+        }
+        if (isConnected()) {
+            getClientMessages();
+        } else {
+            std::cout << "Server down!" << std::endl;
+            qflag = true;
+        }
+    }
+}
+void Client::pingServer() {
+    nwk::msg<CommandType> data;
+    data.header.id = CommandType::ServerPing;
+    using namespace std::chrono;
+    system_clock::time_point timeNow = system_clock::now();
+    data << timeNow;
+    send(data);
+}
+
+void Client::broadcastHello() {
+    nwk::msg<CommandType> data;
+    data.header.id = CommandType::HelloMessage;
+    send(data);
+}
+
+void Client::testSend() {
+    nwk::msg<CommandType> data;
+    data.header.id = CommandType::TEST;
+    send(data);
+}
+
+std::string Client::processTask(std::string &encoded_task) {
+    compute::TaskRequest req;
+    req.ParseFromString(encoded_task);
+
+    std::string pl = req.payload();
+    std::string encoded_result = registry_.getHandler(req.task_type())->processTask(pl);
+    
+    req.set_payload(encoded_result);
+    std::string encoded_request;
+    req.SerializeToString(&encoded_request);
+    return encoded_request;
+}
+
+// HELPERS
+
+void Client:: notifyUsername() {
+    nwk::msg<CommandType> data;
+    data.header.id = CommandType::Username;
+    data << username;
+    send(data);
+}
+
+// Parses the raw command string into the actual commands and sends them off
+void Client::parseClientCommand(std::string command) {
+    if (command == "") {
+        return;
+    } 
+    std::istringstream iss(command);
+    std::vector<std::string> split;
+    std::string tmp;
+    while (iss >> tmp) {
+        split.push_back(tmp);
+    }
+    if (split.empty()) return;
+
+    if (split[0] == "ping") {
+        pingServer();
+    } else if (split[0] == "hello") {
+        broadcastHello();
+    } else if (split[0] == "help") {
+        std::cout << "Possible commands: ping, hello, help. For more details, please consult README.md" << std::endl;
+    } else if (split[0] == "test") {
+        testSend();
+    } else {
+        std::cout << "Command not found. Please enter a valid command or type 'help' for all possible commands." << std::endl;
+    }
+}
+
+// Receives messages from the server and displays the appropriate output
+void Client::getClientMessages() {
+    if (!get_qIn().empty()) {
+        nwk::owned_msg<CommandType> data;
+        get_qIn().pop(data);
+        auto dmsg = data.message;
+        switch (dmsg.header.id) {
+            case CommandType::ServerAccept: {
+                std::cout << "Server Accepted Connection" << std::endl;
+                break;
+            }
+            case CommandType::ServerPing: {
+                using namespace std::chrono;
+                system_clock::time_point timeNow = system_clock::now();
+                system_clock::time_point timeThen;
+                dmsg >> timeThen;
+                std::cout << "Ping took: " << duration<double>(timeNow - timeThen).count() << std::endl;
+                break;
+            }
+            case CommandType::ServerMessage: {
+                std::string display;
+                dmsg >> display;
+                std::cout << display << std::endl;
+                break;
+            }
+            case CommandType::HelloMessage: {
+                std::string clientName;
+                dmsg >> clientName;
+                std::cout << "Hello from [" << clientName << "]" << std::endl;
+                break;
+            }
+            case CommandType::Username: {
+                notifyUsername();
+                break;
+            }
+            case CommandType::RequestTask: {
+                //std::cout << "Received Task...!" << std::endl;
+                std::string encoded_task;
+                dmsg >> encoded_task;
+                
+                std::string completed_task = processTask(encoded_task);
+
+                nwk::msg<CommandType> data;
+                data.header.id = CommandType::CompletedTask;
+                data << completed_task;
+                send(data);
+                break;
+            }
+            case CommandType::EndProject: {
+                std::cout << "\nPROJECT ENDING...\n";
+                exit(0);
+                break;
+            }
+            default: {
+                break;
+            }
+        }
+    }
+}
