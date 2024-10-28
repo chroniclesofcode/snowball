@@ -13,6 +13,7 @@ Manager::Manager(Server *s) : server_{s} {}
 Manager::~Manager() = default;
 
 ReturnCode Manager::_addClient(ClientID id, std::string name) {
+    std::lock_guard<std::mutex> lck(mtx_vol_);
     // add to dequeue and map of volunteers
     inactive_volunteers_.push_back(id);
     volunteers_.emplace(id, VolunteerRecord(name));
@@ -20,6 +21,7 @@ ReturnCode Manager::_addClient(ClientID id, std::string name) {
 }
 
 ReturnCode Manager::_removeClient(ClientID id, std::string name) {
+    std::lock_guard<std::mutex> lck(mtx_vol_);
     // remove from inactive_volunteers_ deque
     auto it = std::find(inactive_volunteers_.begin(), inactive_volunteers_.end(), id);
     if (it != inactive_volunteers_.end()) {
